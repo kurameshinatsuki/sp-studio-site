@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070914">
+<title>SP Studio — Télécharger l'application Android | Supremus Prod</title>
+<meta name="description" content="SP Studio : l'alternative Android à Claude Code et Codex. Créez des apps, sites, bots et projets IA depuis votre téléphone, sans ordinateur.">
+<style>
+  :root {
+    --bg: #060814;
+    --surface: rgba(15, 21, 46, 0.88);
+    --border: rgba(148, 163, 184, 0.18);
+    --border-v: rgba(139, 92, 246, 0.45);
+    --border-g: rgba(52, 211, 153, 0.45);
+    --text: #F8FAFC;
+    --muted: #CBD5E1;
+    --dim: #94A3B8;
+    --violet-lt: #C4B5FD;
+    --emerald: #10B981;
+    --emerald-lt: #6EE7B7;
+    --amber: #FBBF24;
+    --radius: 20px;
+    --maxw: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 45% at 15% 10%, rgba(124, 58, 237, 0.28), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 88% 12%, rgba(16, 185, 129, 0.20), transparent 70%),
+      radial-gradient(ellipse 65% 45% at 50% 95%, rgba(34, 211, 238, 0.12), transparent 75%);
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(6, 8, 20, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.2px; flex-shrink: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--border-g); }
+  .brand span { color: var(--emerald-lt); }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  .nav-links a:hover { color: #FFFFFF; }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 700; border-radius: 999px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    border: none; white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(95deg, #10B981 0%, #34D399 55%, #22D3EE 100%);
+    color: #052E16; padding: 11px 22px; font-size: 15px;
+    box-shadow: 0 8px 26px rgba(16, 185, 129, 0.34);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.48); }
+  .btn-lg { padding: 15px 30px; font-size: 17px; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.06); color: #F8FAFC;
+    border: 1px solid rgba(148,163,184,0.32); padding: 11px 20px; font-size: 15px;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(196,181,253,0.6); }
+  .btn-violet {
+    background: linear-gradient(95deg, #7C3AED 0%, #A855F7 100%);
+    color: #FFFFFF; padding: 13px 24px; font-size: 15px;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.34);
+  }
+  .menu-btn {
+    display: none; width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+    color: #FFFFFF; align-items: center; justify-content: center;
+  }
+  .mobile-menu {
+    display: none; flex-direction: column; gap: 6px; padding: 10px 20px 18px;
+    border-top: 1px solid var(--border); background: rgba(6, 8, 20, 0.96);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { padding: 10px 12px; border-radius: 10px; font-weight: 600; color: var(--muted); }
+  .mobile-menu a:hover { background: rgba(255,255,255,0.06); color: #FFFFFF; }
+
+  .hero { padding: 54px 0 38px; }
+  .hero-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; align-items: center; gap: 40px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124, 58, 237, 0.16); border: 1px solid var(--border-v);
+    color: var(--violet-lt); border-radius: 999px; padding: 6px 15px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(40px, 6.4vw, 68px);
+    font-weight: 800; line-height: 1.02; letter-spacing: -1.6px; margin-bottom: 14px;
+  }
+  h1 .accent { color: #4ADE80; }
+  .hero-pill {
+    display: inline-block; margin-bottom: 16px;
+    background: linear-gradient(90deg, #1E1B4B, #3B0764 55%, #064E3B);
+    border: 1.5px solid rgba(167, 139, 250, 0.7);
+    border-radius: 999px; padding: 7px 18px; font-size: 15.5px; font-weight: 700; color: #FFFFFF;
+  }
+  .hero-lead { font-size: 18px; color: var(--muted); max-width: 560px; margin-bottom: 26px; }
+  .hero-lead strong { color: #FFFFFF; }
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .meta-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 13px;
+  }
+  .meta-chip b { color: var(--emerald-lt); }
+
+  .dev-note {
+    margin-top: 16px; font-size: 12.5px; color: var(--amber);
+    display: inline-flex; align-items: center; gap: 6px; text-align: left;
+    background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.36);
+    padding: 7px 12px; border-radius: 10px;
+  }
+  .dev-note.hidden { display: none; }
+
+  .hero-visual { display: flex; justify-content: center; }
+  .phone-frame {
+    width: 292px; border-radius: 40px; padding: 8px;
+    background: linear-gradient(155deg, #475569 0%, #0F172A 40%, #7C3AED 82%, #10B981 100%);
+    box-shadow: 0 24px 70px rgba(124, 58, 237, 0.36), 0 0 40px rgba(16, 185, 129, 0.16);
+  }
+  .phone-screen {
+    border-radius: 32px;
+    background: linear-gradient(180deg, #060918 0%, #0D112B 50%, #07191A 100%);
+    border: 1px solid rgba(167, 139, 250, 0.32);
+    padding: 16px 16px 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 13px; text-align: center;
+  }
+  .p-status { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .p-notch { width: 78px; height: 15px; border-radius: 999px; background: #020617; border: 1px solid #334155; }
+  .p-icon-wrap {
+    width: 96px; height: 96px; border-radius: 24px; padding: 3px;
+    background: linear-gradient(135deg, #A855F7, #22D3EE 52%, #10B981);
+  }
+  .p-icon-wrap img { width: 100%; height: 100%; border-radius: 21px; object-fit: cover; }
+  .p-title { font-size: 28px; font-weight: 800; line-height: 1; }
+  .p-title span { color: #4ADE80; }
+  .p-sub { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: var(--emerald-lt); text-transform: uppercase; margin-top: 3px; }
+  .p-tagline { font-size: 13px; font-weight: 700; color: #E2E8F0; line-height: 1.3; }
+  .p-grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .p-tile {
+    border-radius: 13px; padding: 10px 4px; font-size: 10.5px; font-weight: 700; color: #F8FAFC;
+    background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(167, 139, 250, 0.45);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .p-tile.g { border-color: rgba(52, 211, 153, 0.55); }
+  .p-tile.c { border-color: rgba(34, 211, 238, 0.55); }
+  .p-cta {
+    width: 100%; padding: 12px; border-radius: 999px; font-size: 15px; font-weight: 800;
+    background: linear-gradient(90deg, #10B981, #34D399 55%, #22D3EE); color: #052E16;
+  }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 36px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 14px; text-align: center;
+  }
+  .stat b { display: block; font-size: 25px; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
+  .stat b.g { color: var(--emerald-lt); }
+  .stat b.v { color: var(--violet-lt); }
+  .stat span { font-size: 13px; color: var(--dim); font-weight: 600; }
+
+  section { padding: 48px 0; }
+  .sec-head { text-align: center; max-width: 700px; margin: 0 auto 28px; }
+  .sec-label {
+    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--emerald-lt); margin-bottom: 8px;
+  }
+  h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.6px; line-height: 1.12; margin-bottom: 10px; }
+  .sec-head p { color: var(--muted); font-size: 16px; }
+
+  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+  .filter-btn {
+    background: rgba(255,255,255,0.05); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 8px 16px; font-size: 13.5px; font-weight: 700; transition: all .16s ease;
+  }
+  .filter-btn:hover { color: #FFFFFF; border-color: var(--border-v); }
+  .filter-btn.active { background: linear-gradient(90deg, #7C3AED, #10B981); color: #FFFFFF; border-color: transparent; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .feat-card:hover { transform: translateY(-2px); border-color: var(--border-v); }
+  .feat-card.hidden { display: none; }
+  .feat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .feat-ico {
+    width: 44px; height: 44px; border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(124,58,237,0.34), rgba(16,185,129,0.22));
+    border: 1px solid rgba(255,255,255,0.16); flex-shrink: 0;
+  }
+  .badge {
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .b-free { background: rgba(34,211,238,0.18); color: #A5F3FC; border: 1px solid rgba(34,211,238,0.55); }
+  .b-mix { background: rgba(251,191,36,0.16); color: #FDE68A; border: 1px solid rgba(251,191,36,0.55); }
+  .b-pro { background: rgba(139,92,246,0.22); color: #DDD6FE; border: 1px solid rgba(167,139,250,0.65); }
+  .b-new { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid rgba(52,211,153,0.65); }
+  .feat-card h3 { font-size: 18px; font-weight: 800; line-height: 1.2; }
+  .feat-card p { font-size: 14.5px; color: var(--muted); }
+
+  .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .price-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    position: relative;
+  }
+  .price-card.pop {
+    border: 2px solid var(--emerald);
+    background: linear-gradient(170deg, rgba(6, 78, 59, 0.34) 0%, rgba(15, 21, 46, 0.96) 55%);
+    box-shadow: 0 18px 46px rgba(16, 185, 129, 0.16);
+  }
+  .pop-tag {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(90deg, #10B981, #22D3EE); color: #052E16;
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+    padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .p-name { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  .p-price { font-size: 30px; font-weight: 800; line-height: 1.05; color: #FFFFFF; }
+  .p-price small { display: block; font-size: 13px; color: var(--dim); font-weight: 600; margin-top: 4px; }
+  .p-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .p-list li { display: flex; gap: 8px; align-items: flex-start; }
+  .p-list li::before { content: "✓"; color: var(--emerald-lt); font-weight: 800; flex-shrink: 0; }
+  .addon-bar {
+    margin-top: 18px; background: rgba(124, 58, 237, 0.14);
+    border: 1px solid var(--border-v); border-radius: 16px;
+    padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .addon-bar strong { color: #FFFFFF; font-size: 16px; }
+  .addon-bar span { color: var(--muted); font-size: 14px; }
+  .addon-price { font-size: 20px; font-weight: 800; color: var(--violet-lt); white-space: nowrap; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; }
+  .step-num {
+    width: 38px; height: 38px; border-radius: 12px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #7C3AED, #10B981); font-weight: 800; font-size: 17px;
+  }
+  .step h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .step p { font-size: 14.5px; color: var(--muted); }
+
+  .cta-box {
+    border-radius: 26px; padding: 2px;
+    background: linear-gradient(110deg, #A855F7 0%, #22D3EE 48%, #10B981 100%);
+  }
+  .cta-box-in {
+    border-radius: 24px;
+    background: linear-gradient(145deg, #0D112B 0%, #07191A 100%);
+    padding: 36px 28px;
+    display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 28px; align-items: center;
+  }
+  .cta-box h2 { margin-bottom: 10px; }
+  .cta-box p { color: var(--muted); margin-bottom: 18px; }
+  .docs-col { display: flex; flex-direction: column; gap: 12px; }
+  .doc-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    border-radius: 15px; padding: 14px 16px; transition: border-color .16s ease, background .16s ease;
+  }
+  .doc-link:hover { border-color: var(--emerald-lt); background: rgba(16,185,129,0.1); }
+  .doc-link b { display: block; font-size: 15px; color: #FFFFFF; }
+  .doc-link small { font-size: 12.5px; color: var(--dim); }
+  .doc-arrow { font-size: 18px; color: var(--emerald-lt); font-weight: 800; }
+
+  .faq { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .faq-q {
+    width: 100%; background: none; border: none; color: #FFFFFF;
+    text-align: left; padding: 17px 20px; font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .faq-q .plus { font-size: 20px; color: var(--emerald-lt); transition: transform .2s ease; flex-shrink: 0; }
+  .faq-item.open .plus { transform: rotate(45deg); }
+  .faq-a { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 14.5px; }
+  .faq-item.open .faq-a { display: block; }
+
+  footer {
+    margin-top: 32px; border-top: 1px solid var(--border);
+    padding: 28px 0 38px; color: var(--dim); font-size: 13.5px;
+  }
+  .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .foot-brand { font-weight: 800; color: #FFFFFF; font-size: 16px; letter-spacing: 0.6px; }
+  .foot-brand span { color: var(--emerald-lt); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a:hover { color: #FFFFFF; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(24px);
+    background: #0F172A; color: #F8FAFC; border: 1.5px solid var(--amber);
+    border-radius: 14px; padding: 12px 18px; font-size: 14px; font-weight: 600;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.55); opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; z-index: 90; max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-lead { margin-left: auto; margin-right: auto; }
+    .hero-cta-row, .meta-row { justify-content: center; }
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .price-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-box-in { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-links, .nav-actions .btn-primary { display: none; }
+    .menu-btn { display: inline-flex; }
+    .hero { padding-top: 32px; }
+    .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 24px; }
+    .feat-grid, .price-grid, .steps { grid-template-columns: 1fr; }
+    section { padding: 36px 0; }
+    .cta-box-in { padding: 26px 20px; }
+    .dev-note { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <img src="logo.jpg" alt="Logo SP Studio">
+      <div>SP <span>Studio</span></div>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#tarifs">Offres</a>
+      <a href="#installer">Installer</a>
+      <a href="#communaute">Communauté</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#telecharger" class="btn btn-primary js-dl-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        Télécharger
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#fonctionnalites">Fonctionnalités</a>
+    <a href="#tarifs">Offres &amp; Tarifs</a>
+    <a href="#installer">Comment installer</a>
+    <a href="#communaute">Chaîne &amp; Communauté</a>
+    <a href="#faq">FAQ</a>
+    <a href="#telecharger" class="btn btn-primary js-dl-btn" style="margin-top:6px;">Télécharger l'APK Android</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">✦ Supremus Prod · Édition Android</div>
+        <h1>SP <span class="accent">Studio</span></h1>
+        <div class="hero-pill">L'alternative Android à Claude Code &amp; Codex</div>
+        <p class="hero-lead">
+          Pas d'ordinateur ? Créez, testez et publiez vos <strong>applications, sites web, bots, documents et projets IA</strong> directement depuis votre téléphone Android.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#telecharger" class="btn btn-primary btn-lg js-dl-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+            Télécharger l'APK
+          </a>
+          <a href="#fonctionnalites" class="btn btn-ghost">Explorer les 12 modules</a>
+        </div>
+        <div class="meta-row">
+          <span class="meta-chip">Version <b id="appVersion">1.0</b></span>
+          <span class="meta-chip">Android <b id="appAndroid">7.0+</b></span>
+          <span class="meta-chip"><b>7,4 Mo</b> · APK signé</span>
+          <span class="meta-chip"><b>Gratuit</b> · sans pub</span>
+        </div>
+        <div class="dev-note" id="provisionalNote">⚠ Liens provisoires actifs — à remplacer dans le bloc CONFIG en bas de ce fichier.</div>
+
+      <div class="hero-visual">
+        <div class="phone-frame" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="p-status"><span>9:41</span><div class="p-notch"></div><span>5G 100%</span></div>
+            <div class="p-icon-wrap"><img src="logo.jpg" alt=""></div>
+            <div>
+              <div class="p-title">SP <span>Studio</span></div>
+              <div class="p-sub">by Supremus Prod</div>
+            </div>
+            <div class="p-tagline">Codez. Créez. Testez.<br>Publiez sans ordinateur.</div>
+            <div class="p-grid">
+              <div class="p-tile">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFF"><path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.22C22 6.58 17.52 2 12 2z"/></svg>
+                GitHub
+              </div>
+              <div class="p-tile c">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#C4B5FD"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>
+                Agent IA
+              </div>
+              <div class="p-tile g">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                Aperçu
+              </div>
+              <div class="p-tile c">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+                JARVIS
+              </div>
+              <div class="p-tile">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DDD6FE" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+                Scanner
+              </div>
+              <div class="p-tile g">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                Sécurité
+              </div>
+            </div>
+            <div class="p-cta">Commencer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b class="v">12 Modules</b><span>Réunis dans une seule app</span></div>
+        <div class="stat"><b class="g">0 PC requis</b><span>100% mobile sur Android</span></div>
+        <div class="stat"><b>Sans pub</b><span>Vos fichiers restent privés</span></div>
+        <div class="stat"><b class="g">1 000 FCFA</b><span>Pour tester l'édition Pro</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fonctionnalites">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Fonctionnalités</span>
+        <h2>Tout ce que vous pouvez faire avec SP Studio</h2>
+        <p>Des outils gratuits pour démarrer immédiatement, et des modules avancés Pro pour aller beaucoup plus loin.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filtrer par formule">
+        <button class="filter-btn active" type="button" data-filter="all">Tous (12)</button>
+        <button class="filter-btn" type="button" data-filter="free">Gratuit</button>
+        <button class="filter-btn" type="button" data-filter="mix">Gratuit + Pro</button>
+        <button class="filter-btn" type="button" data-filter="pro">Pro</button>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat-card" data-tier="mix">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFF"><path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.22C22 6.58 17.52 2 12 2z"/></svg></div>
+            <span class="badge b-mix">Gratuit + Pro</span>
+          </div>
+          <h3>GitHub &amp; Multi-dépôts</h3>
+          <p>Import ZIP/dossiers, renommage, éditeur de code et envoi GitHub (1 dépôt en Gratuit). Multi-dépôts simultanés et diff avancé en Pro.</p>
+        </article>
+
+        <article class="feat-card" data-tier="mix">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="4"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1.4" fill="#6EE7B7"/><circle cx="15" cy="14" r="1.4" fill="#6EE7B7"/></svg></div>
+            <span class="badge b-mix">Gratuit + Pro</span>
+          </div>
+          <h3>Agent IA &amp; Missions</h3>
+          <p>1 clé et 1 fournisseur en Gratuit. En Pro : missions parallèles, mémoire, skills, observabilité, mode Équipe et secours de modèles.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>JARVIS Live (Vocal &amp; Caméra)</h3>
+          <p>Dialogue vocal en temps réel, profils de voix, caméra et pilote d'écran en fenêtre flottante pour travailler mains libres.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Minecraft 3D &amp; Add-ons</h3>
+          <p>Créez des add-ons Bedrock et Java : modèles 3D, textures PNG, animations, visionneuse intégrée et export .mcaddon.</p>
+        </article>
+
+        <article class="feat-card" data-tier="mix">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <span class="badge b-mix">Gratuit + Pro</span>
+          </div>
+          <h3>Web, Bots &amp; Arcade</h3>
+          <p>Sites HTML/JS, bots Discord/WhatsApp, livrables, jeux classiques et <em>Piège Fatal</em> (niveaux 1–20 en Gratuit, 100 niveaux en Pro).</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DDD6FE" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Caméra Scanner PDF &amp; Comparateur</h3>
+          <p>Scan multi-pages avec recadrage auto, amélioration OCR pour des textes nets, retouche d'image et comparaison côte à côte.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Navigateur Cyber HUD</h3>
+          <p>Anti-pub et anti-pisteurs, traduction instantanée, lecture vocale, mode lecture épuré et téléchargements vérifiés.</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Antivirus &amp; Mode Vitrine</h3>
+          <p>Analyse de sécurité de vos fichiers et archives, quarantaine automatique, coffre-fort local des clés et Mode Vitrine pour vos démos.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D8B4FE" stroke-width="2"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Plugins &amp; Skills</h3>
+          <p>Ajoutez vos skills, commandes et hooks depuis GitHub ou un ZIP, isolés par projet pour adapter l'Agent à votre façon de travailler.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 9l4 3-4 3M13 15h4"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Termux, Cloud &amp; Liaison PC</h3>
+          <p>Commandes Linux locales via Termux, builds Actions Cloud sur dépôt privé, diff avancé et liaison PC optionnelle.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9-9M17 6l3 3M14 9l3 3"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Multi-clés &amp; Secours Modèles</h3>
+          <p>Multi-clés avec rotation automatique, secours entre fournisseurs et modèles (Google, Anthropic, OpenAI, locaux) et suivi d'usage.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Sauvegarde Chiffrée</h3>
+          <p>Exportez et restaurez vos projets, réglages et discussions dans une sauvegarde chiffrée avant un changement de téléphone.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Offres &amp; Tarifs</span>
+        <h2>Commencez gratuitement, évoluez à votre rythme</h2>
+        <p>Pas d'engagement automatique : choisissez la durée qui vous convient pour débloquer tous les modules Pro.</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div>
+            <div class="p-name">Gratuit</div>
+            <div class="p-price">0 FCFA<small>Sans limite de temps</small></div>
+            <ul class="p-list">
+              <li>Connexion GitHub, import ZIP/dossiers &amp; renommage</li>
+              <li>1 dépôt monté à la fois &amp; éditeur de code</li>
+              <li>Assistant IA (1 clé, 1 fournisseur)</li>
+              <li>Mode Vitrine, livrables &amp; antivirus de base</li>
+              <li>Jeux classiques &amp; Piège Fatal (niveaux 1–20)</li>
+            </ul>
+          </div>
+          <a href="#telecharger" class="btn btn-ghost js-dl-btn">Télécharger</a>
+        </div>
+
+        <div class="price-card pop">
+          <div class="pop-tag">Idéal pour tester</div>
+          <div>
+            <div class="p-name">Essai 1 mois</div>
+            <div class="p-price">1 000 FCFA<small>1 seule fois par appareil · 30 j</small></div>
+            <ul class="p-list">
+              <li>Tous les modules Pro inclus</li>
+              <li>JARVIS Live (voix, caméra &amp; écran)</li>
+              <li>Navigateur Cyber &amp; Scanner PDF</li>
+              <li>Termux, Cloud, Liaison PC &amp; Plugins</li>
+              <li>Sauvegarde chiffrée &amp; 100 niveaux</li>
+            </ul>
+          </div>
+          <a href="#communaute" class="btn btn-primary js-wa-contact">Essayer (Wave)</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="p-name">Mensuel</div>
+            <div class="p-price">3 000 FCFA<small>Accès complet · 30 jours</small></div>
+            <ul class="p-list">
+              <li>Toutes les fonctionnalités Pro</li>
+              <li>Missions parallèles, Mémoire &amp; Skills</li>
+              <li>Multi-clés, rotation &amp; secours modèles</li>
+              <li>Multi-dépôts &amp; diff avancé</li>
+              <li>Mises à jour sans désinstaller</li>
+            </ul>
+          </div>
+          <a href="#communaute" class="btn btn-violet js-wa-contact">Choisir Mensuel</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="p-name">Pack 3 mois</div>
+            <div class="p-price">7 500 FCFA<small>90 jours · 1 500 FCFA économisés</small></div>
+            <ul class="p-list">
+              <li>90 jours d'accès Pro complet</li>
+              <li>Tous les modules &amp; futures nouveautés</li>
+              <li>Idéal créateurs &amp; devs réguliers</li>
+              <li>Activation simple par code d'appareil</li>
+              <li>Zéro publicité</li>
+            </ul>
+          </div>
+          <a href="#communaute" class="btn btn-violet js-wa-contact">Choisir 3 mois</a>
+        </div>
+      </div>
+
+      <div class="addon-bar">
+        <div>
+          <strong>Pack Guides IA (vendu à part)</strong><br>
+          <span>Configurer vos accès gratuits officiels pas à pas — avec <strong>1 mois d'essai Pro offert</strong>. Paiement simple par Wave.</span>
+        </div>
+        <div class="addon-price">2 000 FCFA</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installer">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Installation rapide</span>
+        <h2>Prêt à coder en 3 étapes simples</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Téléchargez l'APK</h3>
+          <p>Appuyez sur le bouton <strong>Télécharger l'APK</strong> ci-dessous pour récupérer la dernière version Android officielle de SP Studio.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Autorisez l'installation</h3>
+          <p>Ouvrez le fichier téléchargé. Si Android le demande, activez « Installer des applications inconnues » pour votre navigateur.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Créez immédiatement</h3>
+          <p>Lancez SP Studio, ouvrez ou créez votre projet et profitez de l'app gratuitement — sans ordinateur requis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="telecharger">
+    <div class="wrap">
+      <div class="cta-box" id="communaute">
+        <div class="cta-box-in">
+          <div>
+            <span class="sec-label" style="margin-bottom:6px;">Téléchargement officiel</span>
+            <h2>Téléchargez SP Studio maintenant</h2>
+            <p>Votre atelier de développement mobile complet. Rejoignez aussi la chaîne WhatsApp pour recevoir les mises à jour, et la communauté pour échanger entre créateurs.</p>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <a href="#telecharger" class="btn btn-primary btn-lg js-dl-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+                Télécharger APK (v1.0)
+              </a>
+              <button type="button" class="btn btn-ghost" id="copyLinkBtn">Copier le lien</button>
+            </div>
+          </div>
+
+          <div class="docs-col">
+            <a href="#communaute" class="doc-link js-wa-channel">
+              <div><b>Chaîne WhatsApp officielle</b><small>Mises à jour, nouveautés &amp; démos</small></div>
+              <span class="doc-arrow">→</span>
+            </a>
+            <a href="#communaute" class="doc-link js-wa-group">
+              <div><b>Communauté WhatsApp</b><small>Entraide, retours &amp; partage de projets</small></div>
+              <span class="doc-arrow">→</span>
+            </a>
+            <a href="#communaute" class="doc-link js-fb-page">
+              <div><b>Page Facebook officielle</b><small>Actualités &amp; annonces Supremus Prod</small></div>
+              <span class="doc-arrow">→</span>
+            </a>
+            <a href="./SP_Studio_Presentation_Commerciale.pdf" class="doc-link js-pdf-pres" target="_blank" rel="noopener">
+              <div><b>Présentation commerciale (PDF)</b><small>Vue d'ensemble &amp; offres</small></div>
+              <span class="doc-arrow">↓</span>
+            </a>
+            <a href="./SP_Studio_Guide_Utilisation.pdf" class="doc-link js-pdf-guide" target="_blank" rel="noopener">
+              <div><b>Guide d'utilisation (PDF)</b><small>Gratuit &amp; Pro en détail</small></div>
+              <span class="doc-arrow">↓</span>
+            </a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Questions fréquentes</span>
+        <h2>Tout savoir avant d'installer</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">Faut-il un ordinateur pour utiliser SP Studio ?<span class="plus">+</span></button>
+          <div class="faq-a">Non. SP Studio est pensé pour travailler directement sur téléphone Android (7.0 et plus). La liaison PC reste totalement optionnelle pour ceux qui le souhaitent.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">L'application est-elle vraiment gratuite ?<span class="plus">+</span></button>
+          <div class="faq-a">Oui. La formule gratuite sans publicité inclut GitHub (1 dépôt monté), l'éditeur de code, l'import ZIP/dossiers, l'Assistant IA (1 clé, 1 fournisseur), le Mode Vitrine, l'antivirus de base, les jeux classiques et les niveaux 1 à 20 de <em>Piège Fatal</em>.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Comment activer l'édition Pro ?<span class="plus">+</span></button>
+          <div class="faq-a">Paiement simple par Wave, sans carte bancaire : choisissez votre formule (Essai 1 mois à 1 000 FCFA, Mensuel à 3 000 FCFA, Pack 3 mois à 7 500 FCFA ou Pack Guides IA à 2 000 FCFA), envoyez la référence et votre identifiant d'appareil sur WhatsApp (Supremus Prod), puis entrez le code <code>SPG1-...</code> dans l'application.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Les mises à jour écrasent-elles mes données ?<span class="plus">+</span></button>
+          <div class="faq-a">Non. L'APK officiel Release est signé (validé par Google Play Protect) : toutes les nouvelles versions s'installent par-dessus sans désinstaller ni perdre vos projets. En Pro, vous disposez aussi d'une sauvegarde et restauration chiffrée.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Où suivre les prochaines mises à jour ?<span class="plus">+</span></button>
+          <div class="faq-a">Toutes les annonces, nouveautés et liens de mise à jour sont publiés sur notre chaîne WhatsApp officielle et notre page Facebook, et l'entraide se passe dans la communauté WhatsApp.</div>
+        </div>
+      </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">SUPREMUS <span>PROD</span></div>
+      <div>Innover · Créer · Développer — © <span id="year">2025</span> SP Studio</div>
+    </div>
+    <div class="foot-links">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#tarifs">Offres</a>
+      <a href="#installer">Installer</a>
+      <a href="#telecharger">Télécharger</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* =====================================================================
+   * CONFIGURATION CENTRALISÉE — REMPLACE SIMPLEMENT LES LIENS CI-DESSOUS
+   * ===================================================================== */
+  const CONFIG = {
+    version: "1.0",
+    androidMin: "7.0+",
+    apkUrl: "https://drive.google.com/file/d/1mpsv9hmOhjxX4I4Mg40NOuROgzaqv0NB/view?usp=drivesdk",
+    whatsappChannelUrl: "https://whatsapp.com/channel/0029VbEWZJ329754VDbhqc0T",
+    whatsappGroupUrl: "https://chat.whatsapp.com/HDPG2bRX9sxJsjErHaf7Jh?s=cl&p=a&iam=2",
+    whatsappContactUrl: "https://wa.me/2250103731509",
+    facebookPageUrl: "https://www.facebook.com/profile.php?id=61598056012890",
+    presentationPdfUrl: "./SP_Studio_Presentation_Commerciale.pdf",
+    guidePdfUrl: "./SP_Studio_Guide_Utilisation.pdf"
+  };
+  const isProvisional = (url) => !url || url.includes("REMPLACER-PAR-") || url.includes(".example");
+
+  document.getElementById("appVersion").textContent = CONFIG.version;
+  document.getElementById("appAndroid").textContent = CONFIG.androidMin;
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  if (!isProvisional(CONFIG.apkUrl) && !isProvisional(CONFIG.whatsappChannelUrl) && !isProvisional(CONFIG.whatsappGroupUrl)) {
+    document.getElementById("provisionalNote").classList.add("hidden");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function bindLink(selector, url, label) {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.setAttribute("href", url);
+      if (!isProvisional(url) && !url.startsWith("#")) {
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+      }
+      el.addEventListener("click", (e) => {
+        if (isProvisional(url)) {
+          e.preventDefault();
+          showToast(label + " : lien provisoire. Remplacez-le dans CONFIG avant publication.");
+        }
+      });
+    });
+  }
+
+  bindLink(".js-dl-btn", CONFIG.apkUrl, "Téléchargement APK");
+  bindLink(".js-wa-channel", CONFIG.whatsappChannelUrl, "Chaîne WhatsApp");
+  bindLink(".js-wa-group", CONFIG.whatsappGroupUrl, "Communauté WhatsApp");
+  bindLink(".js-wa-contact", CONFIG.whatsappContactUrl, "Contact WhatsApp");
+  bindLink(".js-fb-page", CONFIG.facebookPageUrl, "Page Facebook");
+  document.querySelectorAll(".js-pdf-pres").forEach((el) => el.setAttribute("href", CONFIG.presentationPdfUrl));
+  document.querySelectorAll(".js-pdf-guide").forEach((el) => el.setAttribute("href", CONFIG.guidePdfUrl));
+  document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(CONFIG.apkUrl);
+      showToast(isProvisional(CONFIG.apkUrl)
+        ? "Lien provisoire copié (pensez à le remplacer dans CONFIG)."
+        : "Lien de téléchargement copié !");
+    } catch {
+      showToast("Lien : " + CONFIG.apkUrl);
+    }
+  });
+
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+  mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
+
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const featCards = document.querySelectorAll(".feat-card");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      featCards.forEach((card) => {
+        const show = filter === "all" || card.dataset.tier === filter;
+        card.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  document.querySelectorAll(".faq-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+      if (!wasOpen) item.classList.add("open");
+    });
+  });
+</script>
+</body>
+</html>
