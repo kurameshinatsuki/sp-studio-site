@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070914">
 <title>SP Studio — Télécharger l'application Android | Supremus Prod</title>
-<meta name="description" content="SP Studio : l'alternative Android à Claude Code et Codex. Créez des apps, sites, bots et projets IA depuis votre téléphone, sans ordinateur.">
+<meta name="description" content="SP Studio : l'alternative Android à Claude Code et Codex. Créez des apps, sites, bots et projets IA directement depuis votre téléphone, sans ordinateur.">
 <style>
   :root {
     --bg: #060814;
@@ -19,6 +19,7 @@
     --violet-lt: #C4B5FD;
     --emerald: #10B981;
     --emerald-lt: #6EE7B7;
+    --cyan-lt: #A5F3FC;
     --amber: #FBBF24;
     --radius: 20px;
     --maxw: 1180px;
@@ -192,7 +193,7 @@
   .stat span { font-size: 13px; color: var(--dim); font-weight: 600; }
 
   section { padding: 48px 0; }
-  .sec-head { text-align: center; max-width: 700px; margin: 0 auto 28px; }
+  .sec-head { text-align: center; max-width: 740px; margin: 0 auto 28px; }
   .sec-label {
     display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
     text-transform: uppercase; color: var(--emerald-lt); margin-bottom: 8px;
@@ -200,11 +201,23 @@
   h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.6px; line-height: 1.12; margin-bottom: 10px; }
   .sec-head p { color: var(--muted); font-size: 16px; }
 
+  .pro-note {
+    text-align: center;
+    max-width: 720px;
+    margin: -10px auto 22px;
+    font-size: 13.5px;
+    color: var(--violet-lt);
+    background: rgba(124, 58, 237, 0.12);
+    border: 1px solid var(--border-v);
+    border-radius: 999px;
+    padding: 8px 18px;
+  }
+
   .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
   .filter-btn {
     background: rgba(255,255,255,0.05); color: var(--muted);
     border: 1px solid var(--border); border-radius: 999px;
-    padding: 8px 16px; font-size: 13.5px; font-weight: 700; transition: all .16s ease;
+    padding: 8px 18px; font-size: 13.5px; font-weight: 700; transition: all .16s ease;
   }
   .filter-btn:hover { color: #FFFFFF; border-color: var(--border-v); }
   .filter-btn.active { background: linear-gradient(90deg, #7C3AED, #10B981); color: #FFFFFF; border-color: transparent; }
@@ -217,6 +230,7 @@
     transition: transform .18s ease, border-color .18s ease;
   }
   .feat-card:hover { transform: translateY(-2px); border-color: var(--border-v); }
+  .feat-card[data-tier="free"]:hover { border-color: rgba(34,211,238,0.5); }
   .feat-card.hidden { display: none; }
   .feat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .feat-ico {
@@ -229,12 +243,33 @@
     font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
     padding: 4px 10px; border-radius: 999px; white-space: nowrap;
   }
-  .b-free { background: rgba(34,211,238,0.18); color: #A5F3FC; border: 1px solid rgba(34,211,238,0.55); }
-  .b-mix { background: rgba(251,191,36,0.16); color: #FDE68A; border: 1px solid rgba(251,191,36,0.55); }
+  .b-free { background: rgba(34,211,238,0.18); color: var(--cyan-lt); border: 1px solid rgba(34,211,238,0.55); }
   .b-pro { background: rgba(139,92,246,0.22); color: #DDD6FE; border: 1px solid rgba(167,139,250,0.65); }
-  .b-new { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid rgba(52,211,153,0.65); }
-  .feat-card h3 { font-size: 18px; font-weight: 800; line-height: 1.2; }
+  .feat-card h3 { font-size: 17.5px; font-weight: 800; line-height: 1.22; }
   .feat-card p { font-size: 14.5px; color: var(--muted); }
+
+  .free-strip {
+    margin-top: 26px;
+    background: linear-gradient(145deg, rgba(8, 51, 68, 0.36) 0%, rgba(15, 21, 46, 0.92) 60%);
+    border: 1px solid rgba(34, 211, 238, 0.38);
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .free-strip-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .free-strip-head h3 { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+  .free-strip-head span { font-size: 13px; font-weight: 700; color: var(--cyan-lt); }
+  .free-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .free-pillar {
+    background: rgba(6, 8, 20, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .free-pillar b { display: block; font-size: 14.5px; color: var(--emerald-lt); margin-bottom: 4px; }
+  .free-pillar span { font-size: 13px; color: var(--muted); display: block; line-height: 1.4; }
 
   .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .price-card {
@@ -257,7 +292,7 @@
   .p-name { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
   .p-price { font-size: 30px; font-weight: 800; line-height: 1.05; color: #FFFFFF; }
   .p-price small { display: block; font-size: 13px; color: var(--dim); font-weight: 600; margin-top: 4px; }
-  .p-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .p-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; font-size: 13.8px; color: var(--muted); }
   .p-list li { display: flex; gap: 8px; align-items: flex-start; }
   .p-list li::before { content: "✓"; color: var(--emerald-lt); font-weight: 800; flex-shrink: 0; }
   .addon-bar {
@@ -338,6 +373,7 @@
     .hero-lead { margin-left: auto; margin-right: auto; }
     .hero-cta-row, .meta-row { justify-content: center; }
     .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .free-pillars { grid-template-columns: repeat(2, 1fr); }
     .price-grid { grid-template-columns: repeat(2, 1fr); }
     .cta-box-in { grid-template-columns: 1fr; }
   }
@@ -346,10 +382,11 @@
     .menu-btn { display: inline-flex; }
     .hero { padding-top: 32px; }
     .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 24px; }
-    .feat-grid, .price-grid, .steps { grid-template-columns: 1fr; }
+    .feat-grid, .free-pillars, .price-grid, .steps { grid-template-columns: 1fr; }
     section { padding: 36px 0; }
     .cta-box-in { padding: 26px 20px; }
     .dev-note { justify-content: center; text-align: center; }
+    .pro-note { border-radius: 14px; }
   }
 </style>
 </head>
@@ -397,14 +434,14 @@
         <h1>SP <span class="accent">Studio</span></h1>
         <div class="hero-pill">L'alternative Android à Claude Code &amp; Codex</div>
         <p class="hero-lead">
-          Pas d'ordinateur ? Créez, testez et publiez vos <strong>applications, sites web, bots, documents et projets IA</strong> directement depuis votre téléphone Android.
+          Pas d'ordinateur ? Créez, testez et publiez vos <strong>applications, sites web, bots, documents et projets IA</strong> directement depuis votre téléphone Android — avec une vraie formule gratuite et des outils Pro complets.
         </p>
         <div class="hero-cta-row">
           <a href="#telecharger" class="btn btn-primary btn-lg js-dl-btn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
             Télécharger l'APK
           </a>
-          <a href="#fonctionnalites" class="btn btn-ghost">Explorer les 12 modules</a>
+          <a href="#fonctionnalites" class="btn btn-ghost">Explorer les fonctionnalités</a>
         </div>
         <div class="meta-row">
           <span class="meta-chip">Version <b id="appVersion">1.0</b></span>
@@ -413,6 +450,7 @@
           <span class="meta-chip"><b>Gratuit</b> · sans pub</span>
         </div>
         <div class="dev-note" id="provisionalNote">⚠ Liens provisoires actifs — à remplacer dans le bloc CONFIG en bas de ce fichier.</div>
+      </div>
 
       <div class="hero-visual">
         <div class="phone-frame" aria-hidden="true">
@@ -458,9 +496,9 @@
 
     <div class="wrap">
       <div class="stats">
-        <div class="stat"><b class="v">12 Modules</b><span>Réunis dans une seule app</span></div>
-        <div class="stat"><b class="g">0 PC requis</b><span>100% mobile sur Android</span></div>
-        <div class="stat"><b>Sans pub</b><span>Vos fichiers restent privés</span></div>
+        <div class="stat"><b class="v">18 Modules</b><span>9 Gratuits · 9 Pro</span></div>
+        <div class="stat"><b class="g">0 PC requis</b><span>100 % mobile sur Android</span></div>
+        <div class="stat"><b>100 % Direct</b><span>Sans serveur tiers, sans pub</span></div>
         <div class="stat"><b class="g">1 000 FCFA</b><span>Pour tester l'édition Pro</span></div>
       </div>
     </div>
@@ -470,34 +508,127 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-label">Fonctionnalités</span>
-        <h2>Tout ce que vous pouvez faire avec SP Studio</h2>
-        <p>Des outils gratuits pour démarrer immédiatement, et des modules avancés Pro pour aller beaucoup plus loin.</p>
+        <h2>Un atelier complet dès la version gratuite, décuplé en Pro</h2>
+        <p>Tout ce qui est indiqué <strong>Gratuit</strong> fonctionne sans payer et sans publicité. Passez à <strong>Pro</strong> uniquement si vous voulez débloquer la puissance avancée.</p>
       </div>
 
+      <div class="pro-note">La formule <strong>Pro</strong> inclut automatiquement 100 % des fonctionnalités gratuites, plus tous les modules avancés.</div>
+
       <div class="filters" role="tablist" aria-label="Filtrer par formule">
-        <button class="filter-btn active" type="button" data-filter="all">Tous (12)</button>
-        <button class="filter-btn" type="button" data-filter="free">Gratuit</button>
-        <button class="filter-btn" type="button" data-filter="mix">Gratuit + Pro</button>
-        <button class="filter-btn" type="button" data-filter="pro">Pro</button>
+        <button class="filter-btn active" type="button" data-filter="all">Tous (18)</button>
+        <button class="filter-btn" type="button" data-filter="free">Gratuit (9)</button>
+        <button class="filter-btn" type="button" data-filter="pro">Pro (9)</button>
       </div>
 
       <div class="feat-grid">
-        <article class="feat-card" data-tier="mix">
+        <!-- 9 MODULES GRATUITS -->
+        <article class="feat-card" data-tier="free">
           <div class="feat-top">
             <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFF"><path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.22C22 6.58 17.52 2 12 2z"/></svg></div>
-            <span class="badge b-mix">Gratuit + Pro</span>
+            <span class="badge b-free">Gratuit</span>
           </div>
-          <h3>GitHub &amp; Multi-dépôts</h3>
-          <p>Import ZIP/dossiers, renommage, éditeur de code et envoi GitHub (1 dépôt en Gratuit). Multi-dépôts simultanés et diff avancé en Pro.</p>
+          <h3>GitHub Multi-comptes &amp; Pack &amp; Push</h3>
+          <p>Connexion directe locale sans serveur tiers, bascule entre plusieurs comptes, import ZIP/dossier/fichiers, création de dépôts et envoi direct sur GitHub.</p>
         </article>
 
-        <article class="feat-card" data-tier="mix">
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Gestion de dépôts &amp; Import sélectif</h3>
+          <p>Recherche et filtres, 1 dépôt monté dans le Studio, import sélectif ciblé, suivi d'activité, édition, archivage et suppression sécurisée avec sauvegarde locale.</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Historique local &amp; Annulation 1 clic</h3>
+          <p>Journal des envois GitHub et des actions sensibles avec restauration rapide des commits, éléments désactivés ou historiques vidés.</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
           <div class="feat-top">
             <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="4"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1.4" fill="#6EE7B7"/><circle cx="15" cy="14" r="1.4" fill="#6EE7B7"/></svg></div>
-            <span class="badge b-mix">Gratuit + Pro</span>
+            <span class="badge b-free">Gratuit</span>
           </div>
-          <h3>Agent IA &amp; Missions</h3>
-          <p>1 clé et 1 fournisseur en Gratuit. En Pro : missions parallèles, mémoire, skills, observabilité, mode Équipe et secours de modèles.</p>
+          <h3>Agent IA, Multi-chats &amp; Projets</h3>
+          <p>Espace multi-projets avec file automatique, règles perso, niveaux de réflexion, modes Conseil/Édition/Auto et analyse des médias (1 clé, 1 fournisseur).</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Fichiers, Double volet &amp; Contrôle CI</h3>
+          <p>Éditeur de fichiers complet, vue arborescence, double volet, onglet médias, compression ZIP, sélection multiple et vérification de projet intégrée.</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 10l2 2 4-4"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Aperçu Web live &amp; Console</h3>
+          <p>Testez vos sites et apps instantanément en format mobile ou tablette avec console intégrée pour repérer les erreurs et exécuter du code.</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Sécurité, Antivirus &amp; Mode Vitrine</h3>
+          <p>Clés chiffrées localement, détection des secrets avant envoi, antivirus local (projets et archives), trousseau privé et Mode Vitrine pour vos démos.</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Connecteurs Cloud &amp; Activité réseau</h3>
+          <p>Connecteurs universels prêts à l'emploi pour relier vos API et services de déploiement, journal des requêtes réseau et capture galerie/caméra.</p>
+        </article>
+
+        <article class="feat-card" data-tier="free">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <span class="badge b-free">Gratuit</span>
+          </div>
+          <h3>Confort, Stockage, Web/Bots &amp; Jeux</h3>
+          <p>Thèmes et taille du code, maintien actif, gestionnaire de stockage avec corbeille auto, création web/bots, livrables, jeux classiques et <em>Piège Fatal</em> (1–20).</p>
+        </article>
+
+        <!-- 9 MODULES PRO -->
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DDD6FE" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Multi-dépôts &amp; Diff avancé</h3>
+          <p>Montez plusieurs dépôts en même temps dans le Studio et vérifiez chaque modification grâce à une revue de changements détaillée.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9-9M17 6l3 3M14 9l3 3"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Multi-clés, Rotation &amp; Secours IA</h3>
+          <p>Ajoutez plusieurs clés et fournisseurs avec rotation et bascule automatique pour éviter les interruptions en pleine session de création.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0M15 19a4.5 4.5 0 0 1 6-4"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Mode Équipe, Mémoire &amp; Missions</h3>
+          <p>Orchestration à plusieurs rôles IA, missions parallèles, mémoire de projet persistante, spécialisation métier et supervision avancée.</p>
         </article>
 
         <article class="feat-card" data-tier="pro">
@@ -506,34 +637,7 @@
             <span class="badge b-pro">Pro</span>
           </div>
           <h3>JARVIS Live (Vocal &amp; Caméra)</h3>
-          <p>Dialogue vocal en temps réel, profils de voix, caméra et pilote d'écran en fenêtre flottante pour travailler mains libres.</p>
-        </article>
-
-        <article class="feat-card" data-tier="pro">
-          <div class="feat-top">
-            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></svg></div>
-            <span class="badge b-pro">Pro</span>
-          </div>
-          <h3>Minecraft 3D &amp; Add-ons</h3>
-          <p>Créez des add-ons Bedrock et Java : modèles 3D, textures PNG, animations, visionneuse intégrée et export .mcaddon.</p>
-        </article>
-
-        <article class="feat-card" data-tier="mix">
-          <div class="feat-top">
-            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-            <span class="badge b-mix">Gratuit + Pro</span>
-          </div>
-          <h3>Web, Bots &amp; Arcade</h3>
-          <p>Sites HTML/JS, bots Discord/WhatsApp, livrables, jeux classiques et <em>Piège Fatal</em> (niveaux 1–20 en Gratuit, 100 niveaux en Pro).</p>
-        </article>
-
-        <article class="feat-card" data-tier="pro">
-          <div class="feat-top">
-            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DDD6FE" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></div>
-            <span class="badge b-pro">Pro</span>
-          </div>
-          <h3>Caméra Scanner PDF &amp; Comparateur</h3>
-          <p>Scan multi-pages avec recadrage auto, amélioration OCR pour des textes nets, retouche d'image et comparaison côte à côte.</p>
+          <p>Dialogue vocal en temps réel, profils de voix, vision caméra et pilote d'écran en fenêtre flottante pour travailler mains libres.</p>
         </article>
 
         <article class="feat-card" data-tier="pro">
@@ -542,25 +646,25 @@
             <span class="badge b-pro">Pro</span>
           </div>
           <h3>Navigateur Cyber HUD</h3>
-          <p>Anti-pub et anti-pisteurs, traduction instantanée, lecture vocale, mode lecture épuré et téléchargements vérifiés.</p>
-        </article>
-
-        <article class="feat-card" data-tier="free">
-          <div class="feat-top">
-            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
-            <span class="badge b-free">Gratuit</span>
-          </div>
-          <h3>Antivirus &amp; Mode Vitrine</h3>
-          <p>Analyse de sécurité de vos fichiers et archives, quarantaine automatique, coffre-fort local des clés et Mode Vitrine pour vos démos.</p>
+          <p>Anti-pub et anti-pisteurs, traduction au défilement multilingue, téléchargements vérifiés, scripts connectés, thèmes HUD et fenêtre flottante.</p>
         </article>
 
         <article class="feat-card" data-tier="pro">
           <div class="feat-top">
-            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D8B4FE" stroke-width="2"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></svg></div>
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DDD6FE" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></div>
             <span class="badge b-pro">Pro</span>
           </div>
-          <h3>Plugins &amp; Skills</h3>
-          <p>Ajoutez vos skills, commandes et hooks depuis GitHub ou un ZIP, isolés par projet pour adapter l'Agent à votre façon de travailler.</p>
+          <h3>Caméra Scanner PDF &amp; Comparateur</h3>
+          <p>Scan multi-pages avec recadrage automatique, amélioration OCR pour des textes nets, retouche d'image et comparaison visuelle côte à côte.</p>
+        </article>
+
+        <article class="feat-card" data-tier="pro">
+          <div class="feat-top">
+            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 2l9 5-9 5-9-5 9-5zM3 7v10l9 5 9-5V7M12 12v10"/></svg></div>
+            <span class="badge b-pro">Pro</span>
+          </div>
+          <h3>Minecraft 3D &amp; Add-ons</h3>
+          <p>Créez des add-ons Bedrock et Java : modèles 3D, textures PNG, animations, visionneuse intégrée et export direct en <code>.mcaddon</code>.</p>
         </article>
 
         <article class="feat-card" data-tier="pro">
@@ -568,17 +672,8 @@
             <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 9l4 3-4 3M13 15h4"/></svg></div>
             <span class="badge b-pro">Pro</span>
           </div>
-          <h3>Termux, Cloud &amp; Liaison PC</h3>
-          <p>Commandes Linux locales via Termux, builds Actions Cloud sur dépôt privé, diff avancé et liaison PC optionnelle.</p>
-        </article>
-
-        <article class="feat-card" data-tier="pro">
-          <div class="feat-top">
-            <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9-9M17 6l3 3M14 9l3 3"/></svg></div>
-            <span class="badge b-pro">Pro</span>
-          </div>
-          <h3>Multi-clés &amp; Secours Modèles</h3>
-          <p>Multi-clés avec rotation automatique, secours entre fournisseurs et modèles (Google, Anthropic, OpenAI, locaux) et suivi d'usage.</p>
+          <h3>Termux, Cloud, Liaison PC &amp; Plugins</h3>
+          <p>Commandes Linux locales via Termux, builds Actions Cloud sur dépôt privé, liaison PC optionnelle et extensions/skills à installer à la demande.</p>
         </article>
 
         <article class="feat-card" data-tier="pro">
@@ -586,9 +681,34 @@
             <div class="feat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
             <span class="badge b-pro">Pro</span>
           </div>
-          <h3>Sauvegarde Chiffrée</h3>
-          <p>Exportez et restaurez vos projets, réglages et discussions dans une sauvegarde chiffrée avant un changement de téléphone.</p>
+          <h3>Sauvegarde chiffrée &amp; 100 niveaux</h3>
+          <p>Exportez et restaurez tous vos comptes, clés, discussions et fichiers dans une archive chiffrée, et débloquez les 100 niveaux de <em>Piège Fatal</em>.</p>
         </article>
+      </div>
+
+      <div class="free-strip">
+        <div class="free-strip-head">
+          <h3>Déjà inclus gratuitement dès l'installation</h3>
+          <span>0 FCFA · Sans limite de temps · Sans publicité</span>
+        </div>
+        <div class="free-pillars">
+          <div class="free-pillar">
+            <b>Code &amp; Fichiers</b>
+            <span>Import ZIP/dossier, double volet, médias, compression et vérification de projet.</span>
+          </div>
+          <div class="free-pillar">
+            <b>GitHub direct</b>
+            <span>Multi-comptes locaux, création/édition de dépôts, import sélectif et push direct.</span>
+          </div>
+          <div class="free-pillar">
+            <b>Agent IA &amp; Aperçu</b>
+            <span>Multi-chats, modes et réflexion réglables, rendu web mobile/tablette et console live.</span>
+          </div>
+          <div class="free-pillar">
+            <b>Sécurité &amp; Contrôle</b>
+            <span>Antivirus local, détection de secrets, Mode Vitrine et annulation en 1 clic.</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -597,8 +717,8 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-label">Offres &amp; Tarifs</span>
-        <h2>Commencez gratuitement, évoluez à votre rythme</h2>
-        <p>Pas d'engagement automatique : choisissez la durée qui vous convient pour débloquer tous les modules Pro.</p>
+        <h2>Commencez gratuitement, passez Pro quand vos projets grandissent</h2>
+        <p>Pas d'engagement automatique : toutes les formules Pro incluent l'intégralité du Gratuit plus les modules avancés.</p>
       </div>
 
       <div class="price-grid">
@@ -607,11 +727,11 @@
             <div class="p-name">Gratuit</div>
             <div class="p-price">0 FCFA<small>Sans limite de temps</small></div>
             <ul class="p-list">
-              <li>Connexion GitHub, import ZIP/dossiers &amp; renommage</li>
-              <li>1 dépôt monté à la fois &amp; éditeur de code</li>
-              <li>Assistant IA (1 clé, 1 fournisseur)</li>
-              <li>Mode Vitrine, livrables &amp; antivirus de base</li>
-              <li>Jeux classiques &amp; Piège Fatal (niveaux 1–20)</li>
+              <li>GitHub multi-comptes direct &amp; Pack &amp; Push</li>
+              <li>Gestion des dépôts, import sélectif &amp; historique 1 clic</li>
+              <li>Agent IA (1 clé, 1 fournisseur), multi-chats &amp; médias</li>
+              <li>Éditeur double volet, aperçu web live &amp; console</li>
+              <li>Antivirus, Mode Vitrine, connecteurs Cloud &amp; jeux (1–20)</li>
             </ul>
           </div>
           <a href="#telecharger" class="btn btn-ghost js-dl-btn">Télécharger</a>
@@ -623,9 +743,9 @@
             <div class="p-name">Essai 1 mois</div>
             <div class="p-price">1 000 FCFA<small>1 seule fois par appareil · 30 j</small></div>
             <ul class="p-list">
-              <li>Tous les modules Pro inclus</li>
+              <li>Tout le Gratuit + tous les modules Pro</li>
               <li>JARVIS Live (voix, caméra &amp; écran)</li>
-              <li>Navigateur Cyber &amp; Scanner PDF</li>
+              <li>Navigateur Cyber HUD &amp; Scanner PDF</li>
               <li>Termux, Cloud, Liaison PC &amp; Plugins</li>
               <li>Sauvegarde chiffrée &amp; 100 niveaux</li>
             </ul>
@@ -638,10 +758,10 @@
             <div class="p-name">Mensuel</div>
             <div class="p-price">3 000 FCFA<small>Accès complet · 30 jours</small></div>
             <ul class="p-list">
-              <li>Toutes les fonctionnalités Pro</li>
-              <li>Missions parallèles, Mémoire &amp; Skills</li>
-              <li>Multi-clés, rotation &amp; secours modèles</li>
-              <li>Multi-dépôts &amp; diff avancé</li>
+              <li>Tout le Gratuit + toutes les fonctions Pro</li>
+              <li>Mode Équipe, Missions, Mémoire &amp; Spécialisation</li>
+              <li>Multi-clés, rotation &amp; secours automatique</li>
+              <li>Multi-dépôts, Diff avancé &amp; Minecraft 3D</li>
               <li>Mises à jour sans désinstaller</li>
             </ul>
           </div>
@@ -654,9 +774,9 @@
             <div class="p-price">7 500 FCFA<small>90 jours · 1 500 FCFA économisés</small></div>
             <ul class="p-list">
               <li>90 jours d'accès Pro complet</li>
-              <li>Tous les modules &amp; futures nouveautés</li>
-              <li>Idéal créateurs &amp; devs réguliers</li>
-              <li>Activation simple par code d'appareil</li>
+              <li>Tout le Gratuit + futures nouveautés Pro</li>
+              <li>Idéal créateurs &amp; développeurs réguliers</li>
+              <li>Activation simple par Wave</li>
               <li>Zéro publicité</li>
             </ul>
           </div>
@@ -694,7 +814,7 @@
         <div class="step">
           <div class="step-num">3</div>
           <h3>Créez immédiatement</h3>
-          <p>Lancez SP Studio, ouvrez ou créez votre projet et profitez de l'app gratuitement — sans ordinateur requis.</p>
+          <p>Lancez SP Studio, ouvrez ou créez votre projet et profitez de toute la formule gratuite — sans ordinateur requis.</p>
         </div>
       </div>
     </div>
@@ -735,10 +855,11 @@
               <span class="doc-arrow">↓</span>
             </a>
             <a href="./SP_Studio_Guide_Utilisation.pdf" class="doc-link js-pdf-guide" target="_blank" rel="noopener">
-              <div><b>Guide d'utilisation (PDF)</b><small>Gratuit &amp; Pro en détail</small></div>
+              <div><b>Guide d'utilisation (PDF)</b><small>Bien démarrer avec l'app</small></div>
               <span class="doc-arrow">↓</span>
             </a>
           </div>
+        </div>
       </div>
     </div>
   </section>
@@ -752,25 +873,34 @@
       <div class="faq">
         <div class="faq-item open">
           <button class="faq-q" type="button">Faut-il un ordinateur pour utiliser SP Studio ?<span class="plus">+</span></button>
-          <div class="faq-a">Non. SP Studio est pensé pour travailler directement sur téléphone Android (7.0 et plus). La liaison PC reste totalement optionnelle pour ceux qui le souhaitent.</div>
+          <div class="faq-a">Non. SP Studio est pensé pour travailler directement sur téléphone Android (7.0 et plus). La liaison PC reste totalement optionnelle en Pro pour ceux qui le souhaitent.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button">L'application est-elle vraiment gratuite ?<span class="plus">+</span></button>
-          <div class="faq-a">Oui. La formule gratuite sans publicité inclut GitHub (1 dépôt monté), l'éditeur de code, l'import ZIP/dossiers, l'Assistant IA (1 clé, 1 fournisseur), le Mode Vitrine, l'antivirus de base, les jeux classiques et les niveaux 1 à 20 de <em>Piège Fatal</em>.</div>
+          <button class="faq-q" type="button">Mes clés et mes fichiers passent-ils par un serveur tiers ?<span class="plus">+</span></button>
+          <div class="faq-a">Non. Les connexions vers GitHub et vos fournisseurs IA se font directement depuis votre téléphone. Vos clés sont chiffrées localement sur l'appareil et ne sont jamais envoyées dans vos dépôts.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Que comprend exactement la version gratuite ?<span class="plus">+</span></button>
+          <div class="faq-a">La formule gratuite sans publicité donne accès à l'essentiel pour créer réellement : GitHub multi-comptes et gestion complète des dépôts, import ZIP/dossier/fichiers, historique avec annulation en 1 clic, éditeur double volet, aperçu web mobile/tablette avec console, Agent IA (1 clé, 1 fournisseur), connecteurs Cloud, antivirus local, Mode Vitrine, jeux classiques et niveaux 1 à 20 de <em>Piège Fatal</em>.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">La formule Pro remplace-t-elle le Gratuit ?<span class="plus">+</span></button>
+          <div class="faq-a">Non, elle s'y ajoute : l'accès Pro inclut automatiquement 100 % des fonctionnalités gratuites ainsi que tous les modules avancés (multi-dépôts, multi-clés, Mode Équipe, JARVIS Live, Navigateur Cyber HUD, Scanner PDF, Minecraft 3D, Termux, Cloud, Liaison PC, Plugins, sauvegarde chiffrée et les 100 niveaux de <em>Piège Fatal</em>).</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Comment activer l'édition Pro ?<span class="plus">+</span></button>
-          <div class="faq-a">Paiement simple par Wave, sans carte bancaire : choisissez votre formule (Essai 1 mois à 1 000 FCFA, Mensuel à 3 000 FCFA, Pack 3 mois à 7 500 FCFA ou Pack Guides IA à 2 000 FCFA), envoyez la référence et votre identifiant d'appareil sur WhatsApp (Supremus Prod), puis entrez le code <code>SPG1-...</code> dans l'application.</div>
+          <div class="faq-a">Paiement simple par Wave, sans carte bancaire : choisissez votre formule (Essai 1 mois à 1 000 FCFA, Mensuel à 3 000 FCFA, Pack 3 mois à 7 500 FCFA ou Pack Guides IA à 2 000 FCFA), puis contactez Supremus Prod sur WhatsApp avec votre référence Wave et l'identifiant affiché dans l'application pour recevoir votre activation.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Les mises à jour écrasent-elles mes données ?<span class="plus">+</span></button>
-          <div class="faq-a">Non. L'APK officiel Release est signé (validé par Google Play Protect) : toutes les nouvelles versions s'installent par-dessus sans désinstaller ni perdre vos projets. En Pro, vous disposez aussi d'une sauvegarde et restauration chiffrée.</div>
+          <div class="faq-a">Non. L'APK officiel Release est signé (validé par Google Play Protect) : les nouvelles versions s'installent par-dessus sans désinstaller ni perdre vos projets. En Pro, vous disposez en plus d'une sauvegarde et restauration chiffrée complète.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Où suivre les prochaines mises à jour ?<span class="plus">+</span></button>
           <div class="faq-a">Toutes les annonces, nouveautés et liens de mise à jour sont publiés sur notre chaîne WhatsApp officielle et notre page Facebook, et l'entraide se passe dans la communauté WhatsApp.</div>
         </div>
       </div>
+    </div>
   </section>
 </main>
 
@@ -778,7 +908,7 @@
   <div class="wrap foot-in">
     <div>
       <div class="foot-brand">SUPREMUS <span>PROD</span></div>
-      <div>Innover · Créer · Développer — © <span id="year">2025</span> SP Studio</div>
+      <div>Innover · Créer · Développer — © <span id="year">2026</span> SP Studio</div>
     </div>
     <div class="foot-links">
       <a href="#fonctionnalites">Fonctionnalités</a>
@@ -848,6 +978,7 @@
   bindLink(".js-fb-page", CONFIG.facebookPageUrl, "Page Facebook");
   document.querySelectorAll(".js-pdf-pres").forEach((el) => el.setAttribute("href", CONFIG.presentationPdfUrl));
   document.querySelectorAll(".js-pdf-guide").forEach((el) => el.setAttribute("href", CONFIG.guidePdfUrl));
+
   document.getElementById("copyLinkBtn").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(CONFIG.apkUrl);
