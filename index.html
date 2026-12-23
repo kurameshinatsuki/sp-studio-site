@@ -314,6 +314,72 @@
   .step h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
   .step p { font-size: 14.5px; color: var(--muted); }
 
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .video-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .video-card:hover { transform: translateY(-2px); border-color: var(--border-v); }
+  .video-frame {
+    position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 500px;
+    background: #060814; display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .video-frame video {
+    width: 100%; height: 100%; object-fit: contain; display: block; background: #060814;
+  }
+  .video-meta { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .video-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .video-step {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(124,58,237,0.2); color: #DDD6FE; border: 1px solid rgba(167,139,250,0.55);
+  }
+  .video-step.g { background: rgba(16,185,129,0.18); color: var(--emerald-lt); border-color: rgba(52,211,153,0.5); }
+  .video-step.c { background: rgba(34,211,238,0.16); color: var(--cyan-lt); border-color: rgba(34,211,238,0.48); }
+  .video-dur { font-size: 12px; font-weight: 700; color: var(--dim); white-space: nowrap; }
+  .video-meta h3 { font-size: 17px; font-weight: 800; line-height: 1.25; }
+  .video-meta p { font-size: 14px; color: var(--muted); }
+  .video-note {
+    margin-top: 18px; text-align: center; font-size: 13.5px; color: var(--dim);
+  }
+  .update-box {
+    background: linear-gradient(155deg, rgba(30, 27, 75, 0.72) 0%, rgba(15, 21, 46, 0.94) 55%, rgba(6, 78, 59, 0.34) 100%);
+    border: 1.5px solid rgba(139, 92, 246, 0.48);
+    border-radius: 26px;
+    padding: 30px 26px;
+    box-shadow: 0 20px 52px rgba(124, 58, 237, 0.16);
+  }
+  .update-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .update-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.55);
+    color: var(--emerald-lt); font-size: 12px; font-weight: 800; letter-spacing: 0.7px;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 999px;
+  }
+  .update-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .update-card {
+    background: rgba(6, 8, 20, 0.62); border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .update-card h3 { font-size: 18px; font-weight: 800; color: #FFFFFF; }
+  .update-card p { font-size: 14px; color: var(--muted); }
+  .update-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--muted); }
+  .update-list li { display: flex; gap: 8px; align-items: flex-start; }
+  .update-list li::before { content: "✦"; color: var(--emerald-lt); font-weight: 800; flex-shrink: 0; }
+  .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 2px; }
+  .tier-pill {
+    background: rgba(124, 58, 237, 0.16); border: 1px solid rgba(167, 139, 250, 0.45);
+    border-radius: 12px; padding: 10px 8px; text-align: center;
+  }
+  .tier-pill b { display: block; font-size: 14px; color: #FFFFFF; }
+  .tier-pill span { font-size: 11.5px; color: var(--emerald-lt); font-weight: 700; }
+  .update-note { font-size: 12.5px; color: var(--dim); margin-top: auto; }
   .cta-box {
     border-radius: 26px; padding: 2px;
     background: linear-gradient(110deg, #A855F7 0%, #22D3EE 48%, #10B981 100%);
@@ -375,6 +441,8 @@
     .feat-grid { grid-template-columns: repeat(2, 1fr); }
     .free-pillars { grid-template-columns: repeat(2, 1fr); }
     .price-grid { grid-template-columns: repeat(2, 1fr); }
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .update-grid { grid-template-columns: 1fr; }
     .cta-box-in { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
@@ -382,13 +450,12 @@
     .menu-btn { display: inline-flex; }
     .hero { padding-top: 32px; }
     .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 24px; }
-    .feat-grid, .free-pillars, .price-grid, .steps { grid-template-columns: 1fr; }
-    section { padding: 36px 0; }
+    .feat-grid, .free-pillars, .price-grid, .steps, .video-grid, .update-grid { grid-template-columns: 1fr; }
+    .update-box { padding: 22px 18px; }
     .cta-box-in { padding: 26px 20px; }
     .dev-note { justify-content: center; text-align: center; }
     .pro-note { border-radius: 14px; }
   }
-</style>
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
@@ -400,12 +467,13 @@
       <div>SP <span>Studio</span></div>
     </a>
     <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#nouveautes">v1.0.1</a>
       <a href="#fonctionnalites">Fonctionnalités</a>
       <a href="#tarifs">Offres</a>
       <a href="#installer">Installer</a>
+      <a href="#videos">Guides vidéo</a>
       <a href="#communaute">Communauté</a>
       <a href="#faq">FAQ</a>
-    </nav>
     <div class="nav-actions">
       <a href="#telecharger" class="btn btn-primary js-dl-btn">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
@@ -417,13 +485,13 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
+    <a href="#nouveautes">Nouveautés v1.0.1</a>
     <a href="#fonctionnalites">Fonctionnalités</a>
     <a href="#tarifs">Offres &amp; Tarifs</a>
     <a href="#installer">Comment installer</a>
+    <a href="#videos">Guides vidéo</a>
     <a href="#communaute">Chaîne &amp; Communauté</a>
     <a href="#faq">FAQ</a>
-    <a href="#telecharger" class="btn btn-primary js-dl-btn" style="margin-top:6px;">Télécharger l'APK Android</a>
-  </div>
 </header>
 
 <main id="top">
@@ -444,13 +512,11 @@
           <a href="#fonctionnalites" class="btn btn-ghost">Explorer les fonctionnalités</a>
         </div>
         <div class="meta-row">
-          <span class="meta-chip">Version <b id="appVersion">1.0</b></span>
+          <span class="meta-chip">Version <b id="appVersion">1.0.1</b></span>
           <span class="meta-chip">Android <b id="appAndroid">7.0+</b></span>
           <span class="meta-chip"><b>7,4 Mo</b> · APK signé</span>
           <span class="meta-chip"><b>Gratuit</b> · sans pub</span>
         </div>
-        <div class="dev-note" id="provisionalNote">⚠ Liens provisoires actifs — à remplacer dans le bloc CONFIG en bas de ce fichier.</div>
-      </div>
 
       <div class="hero-visual">
         <div class="phone-frame" aria-hidden="true">
@@ -503,11 +569,57 @@
       </div>
     </div>
   </section>
+  <section id="nouveautes">
+    <div class="wrap">
+      <div class="update-box">
+        <div class="update-top">
+          <div>
+            <span class="sec-label" style="margin-bottom:4px;">Nouvelle mise à jour</span>
+            <h2 style="margin-bottom:4px;">SP Studio v1.0.1 est disponible</h2>
+            <p style="color:var(--muted); font-size:15px;">Parrainage Pro, sécurité d'APK renforcée et refonte complète de <em>Piège Fatal</em>.</p>
+          </div>
+          <span class="update-badge">Version 1.0.1 · Release</span>
+        </div>
+
+        <div class="update-grid">
+          <article class="update-card">
+            <h3>Parrainage Pro</h3>
+            <p>Invitez vos amis à installer SP Studio et connecter leur compte Google pour débloquer des jours d'accès Pro.</p>
+            <div class="tier-row">
+              <div class="tier-pill"><b>5 filleuls</b><span>+3 j Pro</span></div>
+              <div class="tier-pill"><b>10 filleuls</b><span>7 j au total</span></div>
+              <div class="tier-pill"><b>25 filleuls</b><span>30 j max</span></div>
+            </div>
+            <p class="update-note">Remise à zéro tous les 30 jours. 1 validation par compte Google et par appareil. Les jours bonus s'ajoutent après un abonnement payant en cours.</p>
+          </article>
+
+          <article class="update-card">
+            <h3>Piège Fatal (Refonte hardcore)</h3>
+            <p>Nouvelle ambiance de complexe industriel haute sécurité, décors métalliques, éclairages, étincelles et 10 secteurs visuels.</p>
+            <ul class="update-list">
+              <li>Héros <strong>Sujet-04</strong> plus rapide avec esquive éclair rechargeable</li>
+              <li>100 salles (Échauffement à Infernal)</li>
+              <li>Lasers chargés, scies orbitales &amp; ricochets, doubles scies</li>
+              <li>Tapis roulants, sols glacés &amp; interrupteurs obligatoires</li>
+              <li>Chrono en direct &amp; marqueur du dernier échec</li>
+            </ul>
+          </article>
+
+          <article class="update-card">
+            <h3>Sécurité renforcée</h3>
+            <p>La vérification de signature de l'application a été durcie pour bloquer les APK modifiés et mieux protéger vos comptes et accès Pro.</p>
+            <ul class="update-list">
+              <li>Installation par-dessus l'ancienne version sans perte de données</li>
+              <li>Protection des comptes Google &amp; licences Pro</li>
+            </ul>
+            <a href="#telecharger" class="btn btn-primary js-dl-btn" style="margin-top:auto;">Mettre à jour en v1.0.1</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="fonctionnalites">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-label">Fonctionnalités</span>
         <h2>Un atelier complet dès la version gratuite, décuplé en Pro</h2>
         <p>Tout ce qui est indiqué <strong>Gratuit</strong> fonctionne sans payer et sans publicité. Passez à <strong>Pro</strong> uniquement si vous voulez débloquer la puissance avancée.</p>
       </div>
@@ -820,6 +932,67 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Guides vidéo</span>
+        <h2>Maîtrisez SP Studio étape par étape</h2>
+        <p>Suivez nos mini-vidéos dans l'ordre : découverte de l'application, installation Android et première connexion GitHub &amp; Gemini.</p>
+      </div>
+
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="videos/01-presentation.jpg">
+              <source src="videos/01-presentation.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta">
+            <div class="video-head">
+              <span class="video-step">01 · Découverte</span>
+              <span class="video-dur">23 s</span>
+            </div>
+            <h3>Présentation de SP Studio</h3>
+            <p>Un aperçu rapide de l'atelier Android : formule gratuite à vie, modules Pro et communauté.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="videos/02-play-protect.jpg">
+              <source src="videos/02-play-protect.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta">
+            <div class="video-head">
+              <span class="video-step g">02 · Installation</span>
+              <span class="video-dur">28 s</span>
+            </div>
+            <h3>Installer même si Play Protect bloque</h3>
+            <p>Suspendre temporairement Play Protect, installer l'APK officiel puis le réactiver aussitôt.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="videos/03-github-gemini.jpg">
+              <source src="videos/03-github-gemini.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta">
+            <div class="video-head">
+              <span class="video-step c">03 · Prise en main</span>
+              <span class="video-dur">1 min 16 s</span>
+            </div>
+            <h3>Connecter GitHub &amp; Gemini</h3>
+            <p>Créer votre jeton GitHub, ajouter une clé API Gemini et lancer un premier test en direct.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="video-note">D'autres tutoriels seront ajoutés ici dans l'ordre au fil des mises à jour.</p>
+    </div>
+  </section>
   <section id="telecharger">
     <div class="wrap">
       <div class="cta-box" id="communaute">
@@ -830,13 +1003,10 @@
             <p>Votre atelier de développement mobile complet. Rejoignez aussi la chaîne WhatsApp pour recevoir les mises à jour, et la communauté pour échanger entre créateurs.</p>
             <div class="hero-cta-row" style="margin-bottom:0;">
               <a href="#telecharger" class="btn btn-primary btn-lg js-dl-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
-                Télécharger APK (v1.0)
+                Télécharger APK (v1.0.1)
               </a>
-              <button type="button" class="btn btn-ghost" id="copyLinkBtn">Copier le lien</button>
             </div>
           </div>
-
           <div class="docs-col">
             <a href="#communaute" class="doc-link js-wa-channel">
               <div><b>Chaîne WhatsApp officielle</b><small>Mises à jour, nouveautés &amp; démos</small></div>
@@ -911,25 +1081,23 @@
       <div>Innover · Créer · Développer — © <span id="year">2026</span> SP Studio</div>
     </div>
     <div class="foot-links">
+      <a href="#nouveautes">v1.0.1</a>
       <a href="#fonctionnalites">Fonctionnalités</a>
       <a href="#tarifs">Offres</a>
       <a href="#installer">Installer</a>
+      <a href="#videos">Guides vidéo</a>
       <a href="#telecharger">Télécharger</a>
     </div>
   </div>
 </footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   /* =====================================================================
    * CONFIGURATION CENTRALISÉE — REMPLACE SIMPLEMENT LES LIENS CI-DESSOUS
    * ===================================================================== */
   const CONFIG = {
-    version: "1.0",
-    androidMin: "7.0+",
-    apkUrl: "https://drive.google.com/file/d/1mpsv9hmOhjxX4I4Mg40NOuROgzaqv0NB/view?usp=drivesdk",
-    whatsappChannelUrl: "https://whatsapp.com/channel/0029VbEWZJ329754VDbhqc0T",
+    version: "1.0.1",
+    apkUrl: "https://github.com/kurameshinatsuki/sp-studio-site/releases/download/v1.0.1/SP-Studio-1.0.1.apk",
     whatsappGroupUrl: "https://chat.whatsapp.com/HDPG2bRX9sxJsjErHaf7Jh?s=cl&p=a&iam=2",
     whatsappContactUrl: "https://wa.me/2250103731509",
     facebookPageUrl: "https://www.facebook.com/profile.php?id=61598056012890",
@@ -1015,6 +1183,16 @@
       const wasOpen = item.classList.contains("open");
       document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
       if (!wasOpen) item.classList.add("open");
+    });
+  });
+
+  // Met en pause les autres vidéos quand une lecture démarre
+  const tutorialVideos = document.querySelectorAll("#videos video");
+  tutorialVideos.forEach((vid) => {
+    vid.addEventListener("play", () => {
+      tutorialVideos.forEach((other) => {
+        if (other !== vid && !other.paused) other.pause();
+      });
     });
   });
 </script>
