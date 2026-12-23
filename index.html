@@ -325,12 +325,49 @@
   .video-frame {
     position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 500px;
     background: #060814; display: flex; align-items: center; justify-content: center;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); overflow: hidden;
   }
   .video-frame video {
     width: 100%; height: 100%; object-fit: contain; display: block; background: #060814;
   }
-  .video-meta { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .video-poster-btn {
+    position: relative; width: 100%; height: 100%; padding: 0; border: 0;
+    background: #060814; cursor: pointer; display: block; overflow: hidden;
+  }
+  .video-poster-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .25s ease, filter .25s ease;
+  }
+  .video-poster-btn::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(6,8,20,0.18) 0%, rgba(6,8,20,0.52) 100%);
+    pointer-events: none;
+  }
+  .video-poster-btn:hover .video-poster-img,
+  .video-poster-btn:focus-visible .video-poster-img { transform: scale(1.03); filter: brightness(1.06); }
+  .video-play-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 68px; height: 68px; border-radius: 999px; z-index: 2;
+    background: linear-gradient(135deg, rgba(124,58,237,0.95), rgba(16,185,129,0.95));
+    box-shadow: 0 12px 30px rgba(0,0,0,0.55), 0 0 0 6px rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .video-play-icon::before {
+    content: ""; margin-left: 5px;
+    border-style: solid; border-width: 13px 0 13px 22px;
+    border-color: transparent transparent transparent #FFFFFF;
+  }
+  .video-poster-btn:hover .video-play-icon,
+  .video-poster-btn:focus-visible .video-play-icon {
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 14px 34px rgba(124,58,237,0.45), 0 0 0 8px rgba(255,255,255,0.2);
+  }
+  .video-play-pill {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 2;
+    background: rgba(6,8,20,0.82); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
   .video-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .video-step {
     font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
@@ -943,9 +980,11 @@
       <div class="video-grid">
         <article class="video-card">
           <div class="video-frame">
-            <video controls playsinline preload="metadata" poster="videos/01-presentation.jpg">
-              <source src="videos/01-presentation.mp4" type="video/mp4">
-            </video>
+            <button type="button" class="video-poster-btn" data-src="videos/01-presentation.mp4" data-poster="videos/01-presentation.jpg" aria-label="Lire la vidéo : Présentation de SP Studio">
+              <img class="video-poster-img" src="videos/01-presentation.jpg" alt="Présentation de SP Studio" loading="lazy" decoding="async" width="360" height="640">
+              <span class="video-play-icon" aria-hidden="true"></span>
+              <span class="video-play-pill">Lire la vidéo · 23 s</span>
+            </button>
           </div>
           <div class="video-meta">
             <div class="video-head">
@@ -959,9 +998,11 @@
 
         <article class="video-card">
           <div class="video-frame">
-            <video controls playsinline preload="metadata" poster="videos/02-play-protect.jpg">
-              <source src="videos/02-play-protect.mp4" type="video/mp4">
-            </video>
+            <button type="button" class="video-poster-btn" data-src="videos/02-play-protect.mp4" data-poster="videos/02-play-protect.jpg" aria-label="Lire la vidéo : Installer même si Play Protect bloque">
+              <img class="video-poster-img" src="videos/02-play-protect.jpg" alt="Installer même si Play Protect bloque" loading="lazy" decoding="async" width="360" height="640">
+              <span class="video-play-icon" aria-hidden="true"></span>
+              <span class="video-play-pill">Lire la vidéo · 28 s</span>
+            </button>
           </div>
           <div class="video-meta">
             <div class="video-head">
@@ -975,9 +1016,11 @@
 
         <article class="video-card">
           <div class="video-frame">
-            <video controls playsinline preload="metadata" poster="videos/03-github-gemini.jpg">
-              <source src="videos/03-github-gemini.mp4" type="video/mp4">
-            </video>
+            <button type="button" class="video-poster-btn" data-src="videos/03-github-gemini.mp4" data-poster="videos/03-github-gemini.jpg" aria-label="Lire la vidéo : Connecter GitHub et Gemini">
+              <img class="video-poster-img" src="videos/03-github-gemini.jpg" alt="Connecter GitHub et Gemini" loading="lazy" decoding="async" width="360" height="640">
+              <span class="video-play-icon" aria-hidden="true"></span>
+              <span class="video-play-pill">Lire la vidéo · 1 min 16 s</span>
+            </button>
           </div>
           <div class="video-meta">
             <div class="video-head">
@@ -1097,7 +1140,9 @@
    * ===================================================================== */
   const CONFIG = {
     version: "1.0.1",
+    androidMin: "7.0+",
     apkUrl: "https://github.com/kurameshinatsuki/sp-studio-site/releases/download/v1.0.1/SP-Studio-1.0.1.apk",
+    whatsappChannelUrl: "https://whatsapp.com/channel/0029VbEWZJ329754VDbhqc0T",
     whatsappGroupUrl: "https://chat.whatsapp.com/HDPG2bRX9sxJsjErHaf7Jh?s=cl&p=a&iam=2",
     whatsappContactUrl: "https://wa.me/2250103731509",
     facebookPageUrl: "https://www.facebook.com/profile.php?id=61598056012890",
@@ -1186,13 +1231,31 @@
     });
   });
 
-  // Met en pause les autres vidéos quand une lecture démarre
-  const tutorialVideos = document.querySelectorAll("#videos video");
-  tutorialVideos.forEach((vid) => {
-    vid.addEventListener("play", () => {
-      tutorialVideos.forEach((other) => {
-        if (other !== vid && !other.paused) other.pause();
-      });
+  // Chargement à la demande : aucun Mo vidéo téléchargé avant le clic Lecture
+  function pauseOtherVideos(activeVid) {
+    document.querySelectorAll("#videos video").forEach((other) => {
+      if (other !== activeVid && !other.paused) other.pause();
+    });
+  }
+  document.querySelectorAll("#videos .video-poster-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const frame = btn.parentElement;
+      const vid = document.createElement("video");
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.autoplay = true;
+      vid.preload = "auto";
+      if (btn.dataset.poster) vid.poster = btn.dataset.poster;
+      const src = document.createElement("source");
+      src.src = btn.dataset.src;
+      src.type = "video/mp4";
+      vid.appendChild(src);
+      vid.addEventListener("play", () => pauseOtherVideos(vid));
+      frame.innerHTML = "";
+      frame.appendChild(vid);
+      pauseOtherVideos(vid);
+      const p = vid.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
     });
   });
 </script>
