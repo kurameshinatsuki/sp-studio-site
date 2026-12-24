@@ -316,16 +316,16 @@
 
   .video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .video-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s ease, border-color .18s ease; }
-  .video-frame { aspect-ratio: 9 / 16; background: #050814; position: relative; }
-  .video-frame video, .video-frame iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+  .video-frame {
+    position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 500px;
+    background: #050814; border-bottom: 1px solid var(--border); overflow: hidden;
+  }
+  .video-frame video, .video-frame iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+  }
   .video-yt-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #f87171; text-decoration: none; }
   .video-yt-link:hover { color: #fca5a5; text-decoration: underline; }
   .video-card:hover { transform: translateY(-2px); border-color: var(--border-v); }
-  .video-frame {
-    position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 500px;
-    background: #060814; display: flex; align-items: center; justify-content: center;
-    border-bottom: 1px solid var(--border); overflow: hidden;
-  }
   .video-frame video {
     width: 100%; height: 100%; object-fit: contain; display: block; background: #060814;
   }
@@ -936,10 +936,10 @@
 
       <div class="addon-bar">
         <div>
-          <strong>Pack Guides IA (vendu à part)</strong><br>
-          <span>Configurer vos accès gratuits officiels pas à pas — avec <strong>1 mois d'essai Pro offert</strong>. Paiement simple par Wave.</span>
+          <strong>Guide Fournisseur IA (vendu à part)</strong><br>
+          <span><strong>1 guide au choix</strong> pour configurer un accès IA officiel pas à pas — avec <strong>1 mois d'essai Pro offert</strong>. Guide supplémentaire : <strong>1 000 FCFA / guide</strong>. Paiement simple par Wave.</span>
         </div>
-        <div class="addon-price">2 000 FCFA</div>
+        <div class="addon-price">2 000 FCFA<br><small style="font-size:11px;font-weight:500;opacity:.8">1 guide + 1 mois Pro</small></div>
       </div>
     </div>
   </section>
@@ -981,16 +981,9 @@
       <div class="video-grid">
         <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-youtube-id="7bIggJCrqnA" data-title="SP Studio v1.0.1 : Parrainage Pro, Piège Fatal 100 salles &amp; Sécurité" data-poster="videos/00-nouveautes-v101.jpg" aria-label="Lire la vidéo Nouveautés v1.0.1 sur YouTube">
-              <img src="videos/00-nouveautes-v101.jpg" alt="Miniature Nouveautés SP Studio v1.0.1" loading="lazy">
-              <span class="video-play-ui" aria-hidden="true">
-                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                <span class="video-play-text">Lire sur YouTube</span>
-              </span>
-            </button>
+            <iframe src="https://www.youtube.com/embed/7bIggJCrqnA" loading="lazy" title="SP Studio v1.0.1 : Parrainage Pro, Piège Fatal 100 salles &amp; Sécurité" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
-            <div class="video-tag">00 · Mise à jour · 24 s</div>
             <h3>Nouveautés v1.0.1</h3>
             <p>Parrainage Pro, refonte hardcore de Piège Fatal (100 salles) et sécurité renforcée.</p>
             <a class="video-yt-link" href="https://youtube.com/shorts/7bIggJCrqnA" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
@@ -998,16 +991,9 @@
         </article>
         <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-youtube-id="HdVFZ6zXlSU" data-title="SP Studio : L'alternative Android à Claude Code et Codex" data-poster="videos/01-presentation.jpg" aria-label="Lire la vidéo Présentation de SP Studio sur YouTube">
-              <img src="videos/01-presentation.jpg" alt="Miniature Présentation de SP Studio" loading="lazy">
-              <span class="video-play-ui" aria-hidden="true">
-                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                <span class="video-play-text">Lire sur YouTube</span>
-              </span>
-            </button>
+            <iframe src="https://www.youtube.com/embed/HdVFZ6zXlSU" loading="lazy" title="SP Studio : L'alternative Android à Claude Code et Codex" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
-            <div class="video-tag">01 · Découverte · 23 s</div>
             <h3>Présentation de SP Studio</h3>
             <p>Aperçu rapide de l'atelier IA mobile, du mode Gratuit à vie et des outils Pro.</p>
             <a class="video-yt-link" href="https://youtube.com/shorts/HdVFZ6zXlSU" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
@@ -1015,16 +1001,9 @@
         </article>
         <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-youtube-id="9VnD0gg2XNw" data-title="Comment installer SP Studio sur Android (Validation Google Play Protect)" data-poster="videos/02-play-protect.jpg" aria-label="Lire la vidéo Installation et Play Protect sur YouTube">
-              <img src="videos/02-play-protect.jpg" alt="Miniature Installation et Play Protect" loading="lazy">
-              <span class="video-play-ui" aria-hidden="true">
-                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                <span class="video-play-text">Lire sur YouTube</span>
-              </span>
-            </button>
+            <iframe src="https://www.youtube.com/embed/9VnD0gg2XNw" loading="lazy" title="Comment installer SP Studio sur Android (Validation Google Play Protect)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
-            <div class="video-tag">02 · Installation · 28 s</div>
             <h3>Installation &amp; Play Protect</h3>
             <p>Comment installer l'APK officiel sur Android et vérifier qu'il est validé par Google Play Protect.</p>
             <a class="video-yt-link" href="https://youtube.com/shorts/9VnD0gg2XNw" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
@@ -1032,16 +1011,9 @@
         </article>
         <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-youtube-id="bKWxAamWJyM" data-title="Tuto SP Studio : Connecter GitHub et votre clé API Gemini sur Android" data-poster="videos/03-github-gemini.jpg" aria-label="Lire la vidéo Connecter GitHub et votre clé Gemini sur YouTube">
-              <img src="videos/03-github-gemini.jpg" alt="Miniature Connecter GitHub et clé Gemini" loading="lazy">
-              <span class="video-play-ui" aria-hidden="true">
-                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                <span class="video-play-text">Lire sur YouTube</span>
-              </span>
-            </button>
+            <iframe src="https://www.youtube.com/embed/bKWxAamWJyM" loading="lazy" title="Tuto SP Studio : Connecter GitHub et votre clé API Gemini sur Android" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
-            <div class="video-tag">03 · Prise en main · 1 min 16</div>
             <h3>Connecter GitHub &amp; votre clé Gemini</h3>
             <p>Tutoriel complet pas à pas pour relier votre compte GitHub et configurer votre clé API Gemini.</p>
             <a class="video-yt-link" href="https://youtube.com/shorts/bKWxAamWJyM" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
@@ -1116,10 +1088,9 @@
           <div class="faq-a">Non, elle s'y ajoute : l'accès Pro inclut automatiquement 100 % des fonctionnalités gratuites ainsi que tous les modules avancés (multi-dépôts, multi-clés, Mode Équipe, JARVIS Live, Navigateur Cyber HUD, Scanner PDF, Minecraft 3D, Termux, Cloud, Liaison PC, Plugins, sauvegarde chiffrée et les 100 niveaux de <em>Piège Fatal</em>).</div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button">Comment activer l'édition Pro ?<span class="plus">+</span></button>
-          <div class="faq-a">Paiement simple par Wave, sans carte bancaire : choisissez votre formule (Essai 1 mois à 1 000 FCFA, Mensuel à 3 000 FCFA, Pack 3 mois à 7 500 FCFA ou Pack Guides IA à 2 000 FCFA), puis contactez Supremus Prod sur WhatsApp avec votre référence Wave et l'identifiant affiché dans l'application pour recevoir votre activation.</div>
+          <button class="faq-q" type="button">Comment payer et activer Pro ou un Guide Fournisseur IA ?<span class="plus">+</span></button>
+          <div class="faq-a">Paiement simple par Wave, sans carte bancaire : choisissez votre formule (Essai 1 mois à 1 000 FCFA, Mensuel à 3 000 FCFA, Pack 3 mois à 7 500 FCFA ou 1 Guide Fournisseur IA + 1 mois d'essai Pro à 2 000 FCFA, puis 1 000 FCFA par guide supplémentaire), puis contactez Supremus Prod sur WhatsApp avec votre référence Wave et l'identifiant affiché dans l'application pour recevoir votre activation.</div>
         </div>
-        <div class="faq-item">
           <button class="faq-q" type="button">Les mises à jour écrasent-elles mes données ?<span class="plus">+</span></button>
           <div class="faq-a">Non. L'APK officiel Release est signé (validé par Google Play Protect) : les nouvelles versions s'installent par-dessus sans désinstaller ni perdre vos projets. En Pro, vous disposez en plus d'une sauvegarde et restauration chiffrée complète.</div>
         </div>
@@ -1239,23 +1210,6 @@
       const wasOpen = item.classList.contains("open");
       document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
       if (!wasOpen) item.classList.add("open");
-    });
-  });
-
-  // Chargement YouTube à la demande : aucun iframe chargé avant le clic Lecture
-  document.querySelectorAll("#videos .video-poster-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const frame = btn.parentElement;
-      const ytId = btn.dataset.youtubeId;
-      if (!ytId) return;
-      const iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ytId) + "?autoplay=1&rel=0&playsinline=1";
-      iframe.title = btn.dataset.title || "Vidéo SP Studio";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.innerHTML = "";
-      frame.appendChild(iframe);
     });
   });
 </script>
