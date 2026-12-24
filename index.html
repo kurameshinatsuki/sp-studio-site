@@ -314,13 +314,12 @@
   .step h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
   .step p { font-size: 14.5px; color: var(--muted); }
 
-  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .video-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); overflow: hidden;
-    display: flex; flex-direction: column;
-    transition: transform .18s ease, border-color .18s ease;
-  }
+  .video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .video-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s ease, border-color .18s ease; }
+  .video-frame { aspect-ratio: 9 / 16; background: #050814; position: relative; }
+  .video-frame video, .video-frame iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+  .video-yt-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #f87171; text-decoration: none; }
+  .video-yt-link:hover { color: #fca5a5; text-decoration: underline; }
   .video-card:hover { transform: translateY(-2px); border-color: var(--border-v); }
   .video-frame {
     position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 500px;
@@ -982,75 +981,73 @@
       <div class="video-grid">
         <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-src="videos/00-nouveautes-v101.mp4" data-poster="videos/00-nouveautes-v101.jpg" aria-label="Lire la vidéo : Annonce SP Studio v1.0.1">
-              <img class="video-poster-img" src="videos/00-nouveautes-v101.jpg" alt="Annonce SP Studio v1.0.1" loading="lazy" decoding="async" width="360" height="640">
-              <span class="video-play-icon" aria-hidden="true"></span>
-              <span class="video-play-pill">Lire la vidéo · 24 s</span>
+            <button type="button" class="video-poster-btn" data-youtube-id="7bIggJCrqnA" data-title="SP Studio v1.0.1 : Parrainage Pro, Piège Fatal 100 salles &amp; Sécurité" data-poster="videos/00-nouveautes-v101.jpg" aria-label="Lire la vidéo Nouveautés v1.0.1 sur YouTube">
+              <img src="videos/00-nouveautes-v101.jpg" alt="Miniature Nouveautés SP Studio v1.0.1" loading="lazy">
+              <span class="video-play-ui" aria-hidden="true">
+                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="video-play-text">Lire sur YouTube</span>
+              </span>
             </button>
           </div>
           <div class="video-meta">
-            <div class="video-head">
-              <span class="video-step g">00 · Nouveautés v1.0.1</span>
-              <span class="video-dur">24 s</span>
-            </div>
-            <h3>Annonce SP Studio v1.0.1</h3>
-            <p>Parrainage Pro, refonte hardcore de Piège Fatal et sécurité renforcée.</p>
+            <div class="video-tag">00 · Mise à jour · 24 s</div>
+            <h3>Nouveautés v1.0.1</h3>
+            <p>Parrainage Pro, refonte hardcore de Piège Fatal (100 salles) et sécurité renforcée.</p>
+            <a class="video-yt-link" href="https://youtube.com/shorts/7bIggJCrqnA" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
           </div>
         </article>
+        <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-src="videos/01-presentation.mp4" data-poster="videos/01-presentation.jpg" aria-label="Lire la vidéo : Présentation de SP Studio">
-              <img class="video-poster-img" src="videos/01-presentation.jpg" alt="Présentation de SP Studio" loading="lazy" decoding="async" width="360" height="640">
-              <span class="video-play-icon" aria-hidden="true"></span>
-              <span class="video-play-pill">Lire la vidéo · 23 s</span>
+            <button type="button" class="video-poster-btn" data-youtube-id="HdVFZ6zXlSU" data-title="SP Studio : L'alternative Android à Claude Code et Codex" data-poster="videos/01-presentation.jpg" aria-label="Lire la vidéo Présentation de SP Studio sur YouTube">
+              <img src="videos/01-presentation.jpg" alt="Miniature Présentation de SP Studio" loading="lazy">
+              <span class="video-play-ui" aria-hidden="true">
+                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="video-play-text">Lire sur YouTube</span>
+              </span>
             </button>
           </div>
           <div class="video-meta">
-            <div class="video-head">
-              <span class="video-step">01 · Découverte</span>
-              <span class="video-dur">23 s</span>
-            </div>
+            <div class="video-tag">01 · Découverte · 23 s</div>
             <h3>Présentation de SP Studio</h3>
-            <p>Un aperçu rapide de l'atelier Android : formule gratuite à vie, modules Pro et communauté.</p>
+            <p>Aperçu rapide de l'atelier IA mobile, du mode Gratuit à vie et des outils Pro.</p>
+            <a class="video-yt-link" href="https://youtube.com/shorts/HdVFZ6zXlSU" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
           </div>
         </article>
-
         <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-src="videos/02-play-protect.mp4" data-poster="videos/02-play-protect.jpg" aria-label="Lire la vidéo : Installer même si Play Protect bloque">
-              <img class="video-poster-img" src="videos/02-play-protect.jpg" alt="Installer même si Play Protect bloque" loading="lazy" decoding="async" width="360" height="640">
-              <span class="video-play-icon" aria-hidden="true"></span>
-              <span class="video-play-pill">Lire la vidéo · 28 s</span>
+            <button type="button" class="video-poster-btn" data-youtube-id="9VnD0gg2XNw" data-title="Comment installer SP Studio sur Android (Validation Google Play Protect)" data-poster="videos/02-play-protect.jpg" aria-label="Lire la vidéo Installation et Play Protect sur YouTube">
+              <img src="videos/02-play-protect.jpg" alt="Miniature Installation et Play Protect" loading="lazy">
+              <span class="video-play-ui" aria-hidden="true">
+                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="video-play-text">Lire sur YouTube</span>
+              </span>
             </button>
           </div>
           <div class="video-meta">
-            <div class="video-head">
-              <span class="video-step g">02 · Installation</span>
-              <span class="video-dur">28 s</span>
-            </div>
-            <h3>Installer même si Play Protect bloque</h3>
-            <p>Suspendre temporairement Play Protect, installer l'APK officiel puis le réactiver aussitôt.</p>
+            <div class="video-tag">02 · Installation · 28 s</div>
+            <h3>Installation &amp; Play Protect</h3>
+            <p>Comment installer l'APK officiel sur Android et vérifier qu'il est validé par Google Play Protect.</p>
+            <a class="video-yt-link" href="https://youtube.com/shorts/9VnD0gg2XNw" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
           </div>
         </article>
-
         <article class="video-card">
           <div class="video-frame">
-            <button type="button" class="video-poster-btn" data-src="videos/03-github-gemini.mp4" data-poster="videos/03-github-gemini.jpg" aria-label="Lire la vidéo : Connecter GitHub et Gemini">
-              <img class="video-poster-img" src="videos/03-github-gemini.jpg" alt="Connecter GitHub et Gemini" loading="lazy" decoding="async" width="360" height="640">
-              <span class="video-play-icon" aria-hidden="true"></span>
-              <span class="video-play-pill">Lire la vidéo · 1 min 16 s</span>
+            <button type="button" class="video-poster-btn" data-youtube-id="bKWxAamWJyM" data-title="Tuto SP Studio : Connecter GitHub et votre clé API Gemini sur Android" data-poster="videos/03-github-gemini.jpg" aria-label="Lire la vidéo Connecter GitHub et votre clé Gemini sur YouTube">
+              <img src="videos/03-github-gemini.jpg" alt="Miniature Connecter GitHub et clé Gemini" loading="lazy">
+              <span class="video-play-ui" aria-hidden="true">
+                <span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="video-play-text">Lire sur YouTube</span>
+              </span>
             </button>
           </div>
           <div class="video-meta">
-            <div class="video-head">
-              <span class="video-step c">03 · Prise en main</span>
-              <span class="video-dur">1 min 16 s</span>
-            </div>
-            <h3>Connecter GitHub &amp; Gemini</h3>
-            <p>Créer votre jeton GitHub, ajouter une clé API Gemini et lancer un premier test en direct.</p>
+            <div class="video-tag">03 · Prise en main · 1 min 16</div>
+            <h3>Connecter GitHub &amp; votre clé Gemini</h3>
+            <p>Tutoriel complet pas à pas pour relier votre compte GitHub et configurer votre clé API Gemini.</p>
+            <a class="video-yt-link" href="https://youtube.com/shorts/bKWxAamWJyM" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
           </div>
         </article>
       </div>
-
       <p class="video-note">D'autres tutoriels seront ajoutés ici dans l'ordre au fil des mises à jour.</p>
     </div>
   </section>
@@ -1162,15 +1159,13 @@
     whatsappGroupUrl: "https://chat.whatsapp.com/HDPG2bRX9sxJsjErHaf7Jh?s=cl&p=a&iam=2",
     whatsappContactUrl: "https://wa.me/2250103731509",
     facebookPageUrl: "https://www.facebook.com/profile.php?id=61598056012890",
-    presentationPdfUrl: "./SP_Studio_Presentation_Commerciale.pdf",
-    guidePdfUrl: "./SP_Studio_Guide_Utilisation.pdf"
+    apkUrl: "https://drive.usercontent.google.com/download?id=1lUfvBfDk8DieQtLLvGc06pDSvVX4dkVs&export=download&confirm=t",
+    androidMin: "7.0+",
+    whatsappChannelUrl: "https://whatsapp.com/channel/0029VbEWZJ329754VDbhqc0T",
+    youtubeChannelUrl: "https://www.youtube.com/@JohnSupremus_1",
   };
-  const isProvisional = (url) => !url || url.includes("REMPLACER-PAR-") || url.includes(".example");
-
-  document.getElementById("appVersion").textContent = CONFIG.version;
-  document.getElementById("appAndroid").textContent = CONFIG.androidMin;
-  document.getElementById("year").textContent = String(new Date().getFullYear());
-
+  const appAndroidEl = document.getElementById("appAndroid");
+  if (appAndroidEl && CONFIG.androidMin) appAndroidEl.textContent = CONFIG.androidMin;
   if (!isProvisional(CONFIG.apkUrl) && !isProvisional(CONFIG.whatsappChannelUrl) && !isProvisional(CONFIG.whatsappGroupUrl)) {
     document.getElementById("provisionalNote").classList.add("hidden");
   }
@@ -1247,31 +1242,20 @@
     });
   });
 
-  // Chargement à la demande : aucun Mo vidéo téléchargé avant le clic Lecture
-  function pauseOtherVideos(activeVid) {
-    document.querySelectorAll("#videos video").forEach((other) => {
-      if (other !== activeVid && !other.paused) other.pause();
-    });
-  }
+  // Chargement YouTube à la demande : aucun iframe chargé avant le clic Lecture
   document.querySelectorAll("#videos .video-poster-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const frame = btn.parentElement;
-      const vid = document.createElement("video");
-      vid.controls = true;
-      vid.playsInline = true;
-      vid.autoplay = true;
-      vid.preload = "auto";
-      if (btn.dataset.poster) vid.poster = btn.dataset.poster;
-      const src = document.createElement("source");
-      src.src = btn.dataset.src;
-      src.type = "video/mp4";
-      vid.appendChild(src);
-      vid.addEventListener("play", () => pauseOtherVideos(vid));
+      const ytId = btn.dataset.youtubeId;
+      if (!ytId) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ytId) + "?autoplay=1&rel=0&playsinline=1";
+      iframe.title = btn.dataset.title || "Vidéo SP Studio";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
       frame.innerHTML = "";
-      frame.appendChild(vid);
-      pauseOtherVideos(vid);
-      const p = vid.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+      frame.appendChild(iframe);
     });
   });
 </script>
