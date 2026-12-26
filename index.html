@@ -317,13 +317,12 @@
   .video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .video-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s ease, border-color .18s ease; }
   .video-frame {
-    position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 500px;
+    position: relative; width: 100%; height: 0; padding-bottom: 177.78%; max-height: 500px;
     background: #050814; border-bottom: 1px solid var(--border); overflow: hidden;
   }
   .video-frame video, .video-frame iframe {
-    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block;
   }
-  .video-yt-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #f87171; text-decoration: none; }
   .video-yt-link:hover { color: #fca5a5; text-decoration: underline; }
   .video-card:hover { transform: translateY(-2px); border-color: var(--border-v); }
   .video-frame video {
@@ -503,9 +502,7 @@
       <img src="logo.jpg" alt="Logo SP Studio">
       <div>SP <span>Studio</span></div>
     </a>
-    <nav class="nav-links" aria-label="Navigation principale">
-      <a href="#nouveautes">v1.0.1</a>
-      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#nouveautes">v1.1</a>
       <a href="#tarifs">Offres</a>
       <a href="#installer">Installer</a>
       <a href="#videos">Guides vidéo</a>
@@ -521,9 +518,7 @@
       </button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#nouveautes">Nouveautés v1.0.1</a>
-    <a href="#fonctionnalites">Fonctionnalités</a>
+    <a href="#nouveautes">Nouveautés v1.1</a>
     <a href="#tarifs">Offres &amp; Tarifs</a>
     <a href="#installer">Comment installer</a>
     <a href="#videos">Guides vidéo</a>
@@ -548,9 +543,7 @@
           </a>
           <a href="#fonctionnalites" class="btn btn-ghost">Explorer les fonctionnalités</a>
         </div>
-        <div class="meta-row">
-          <span class="meta-chip">Version <b id="appVersion">1.0.1</b></span>
-          <span class="meta-chip"><b>7,5 Mo</b> · APK signé</span>
+          <span class="meta-chip">Version <b id="appVersion">1.1</b></span>
         </div>
       </div>
 
@@ -611,44 +604,43 @@
         <div class="update-top">
           <div>
             <span class="sec-label" style="margin-bottom:4px;">Nouvelle mise à jour</span>
-            <h2 style="margin-bottom:4px;">SP Studio v1.0.1 est disponible</h2>
-            <p style="color:var(--muted); font-size:15px;">Parrainage Pro, sécurité d'APK renforcée et refonte complète de <em>Piège Fatal</em>.</p>
+            <h2 style="margin-bottom:4px;">SP Studio v1.1 est disponible</h2>
+            <p style="color:var(--muted); font-size:15px;">Nouveau panneau Fournisseurs IA, Pont PC Compagnon v4 et correctifs majeurs de stabilité.</p>
           </div>
-          <span class="update-badge">Version 1.0.1 · Release</span>
+          <span class="update-badge">Version 1.1 · Release</span>
         </div>
 
         <div class="update-grid">
           <article class="update-card">
-            <h3>Parrainage Pro</h3>
-            <p>Invitez vos amis à installer SP Studio et connecter leur compte Google pour débloquer des jours d'accès Pro.</p>
-            <div class="tier-row">
-              <div class="tier-pill"><b>5 filleuls</b><span>+3 j Pro</span></div>
-              <div class="tier-pill"><b>10 filleuls</b><span>7 j au total</span></div>
-              <div class="tier-pill"><b>25 filleuls</b><span>30 j max</span></div>
-            </div>
-            <p class="update-note">Remise à zéro tous les 30 jours. 1 validation par compte Google et par appareil. Les jours bonus s'ajoutent après un abonnement payant en cours.</p>
-          </article>
-
-          <article class="update-card">
-            <h3>Piège Fatal (Refonte hardcore)</h3>
-            <p>Nouvelle ambiance de complexe industriel haute sécurité, décors métalliques, éclairages, étincelles et 10 secteurs visuels.</p>
+            <h3>Fournisseurs IA repensés</h3>
+            <p>Finie la petite fenêtre serrée : place à un panneau clair, bien découpé et plus agréable à utiliser au quotidien.</p>
             <ul class="update-list">
-              <li>Héros <strong>Sujet-04</strong> plus rapide avec esquive éclair rechargeable</li>
-              <li>100 salles (Échauffement à Infernal)</li>
-              <li>Lasers chargés, scies orbitales &amp; ricochets, doubles scies</li>
-              <li>Tapis roulants, sols glacés &amp; interrupteurs obligatoires</li>
-              <li>Chrono en direct &amp; marqueur du dernier échec</li>
+              <li>Ajout de vos fournisseurs IA en un geste</li>
+              <li>Sélecteur de protocole plus lisible</li>
+              <li>Modèles détectés directement cliquables</li>
             </ul>
           </article>
 
           <article class="update-card">
-            <h3>Sécurité renforcée</h3>
-            <p>La vérification de signature de l'application a été durcie pour bloquer les APK modifiés et mieux protéger vos comptes et accès Pro.</p>
+            <h3>Pont PC Compagnon v4</h3>
+            <p>Détection automatique des logiciels installés sur votre ordinateur et pilotage direct depuis l'application.</p>
             <ul class="update-list">
+              <li>Blender, Unity, Godot, Unreal Engine, Blockbench</li>
+              <li>VS Code, FFmpeg, Python, Node.js et Git</li>
+              <li>Scripts Python dans Blender &amp; Unity en arrière-plan</li>
+            </ul>
+            <p class="update-note">Pensez à réexporter puis relancer <strong>sp-pc-companion.mjs</strong> sur votre PC pour activer la v4.</p>
+          </article>
+
+          <article class="update-card">
+            <h3>Correctifs de stabilité</h3>
+            <p>Deux bugs bloquants ont été définitivement corrigés pour des sessions plus fiables.</p>
+            <ul class="update-list">
+              <li>Chargement du parrainage rétabli sur les comptes concernés</li>
+              <li>Crash au démarrage lié à l'écran principal résolu</li>
               <li>Installation par-dessus l'ancienne version sans perte de données</li>
-              <li>Protection des comptes Google &amp; licences Pro</li>
             </ul>
-            <a href="#telecharger" class="btn btn-primary js-dl-btn" style="margin-top:auto;">Mettre à jour en v1.0.1</a>
+            <a href="#telecharger" class="btn btn-primary js-dl-btn" style="margin-top:auto;">Mettre à jour en v1.1</a>
           </article>
         </div>
       </div>
@@ -981,7 +973,7 @@
       <div class="video-grid">
         <article class="video-card">
           <div class="video-frame">
-            <iframe src="https://www.youtube.com/embed/7bIggJCrqnA" loading="lazy" title="SP Studio v1.0.1 : Parrainage Pro, Piège Fatal 100 salles &amp; Sécurité" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/7bIggJCrqnA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="SP Studio v1.0.1 : Parrainage Pro, Piège Fatal 100 salles &amp; Sécurité" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
             <h3>Nouveautés v1.0.1</h3>
@@ -991,7 +983,7 @@
         </article>
         <article class="video-card">
           <div class="video-frame">
-            <iframe src="https://www.youtube.com/embed/HdVFZ6zXlSU" loading="lazy" title="SP Studio : L'alternative Android à Claude Code et Codex" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/HdVFZ6zXlSU" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="SP Studio : L'alternative Android à Claude Code et Codex" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
             <h3>Présentation de SP Studio</h3>
@@ -1001,7 +993,7 @@
         </article>
         <article class="video-card">
           <div class="video-frame">
-            <iframe src="https://www.youtube.com/embed/9VnD0gg2XNw" loading="lazy" title="Comment installer SP Studio sur Android (Validation Google Play Protect)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/9VnD0gg2XNw" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Comment installer SP Studio sur Android (Validation Google Play Protect)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
             <h3>Installation &amp; Play Protect</h3>
@@ -1011,10 +1003,10 @@
         </article>
         <article class="video-card">
           <div class="video-frame">
-            <iframe src="https://www.youtube.com/embed/bKWxAamWJyM" loading="lazy" title="Tuto SP Studio : Connecter GitHub et votre clé API Gemini sur Android" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/bKWxAamWJyM" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Tuto SP Studio : Connecter GitHub et votre clé API Gemini sur Android" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
-            <h3>Connecter GitHub &amp; votre clé Gemini</h3>
+            <h3>Connecter GitHub &amp; Gemini</h3>
             <p>Tutoriel complet pas à pas pour relier votre compte GitHub et configurer votre clé API Gemini.</p>
             <a class="video-yt-link" href="https://youtube.com/shorts/bKWxAamWJyM" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>
           </div>
@@ -1032,11 +1024,8 @@
             <h2>Téléchargez SP Studio maintenant</h2>
             <p>Votre atelier de développement mobile complet. Rejoignez aussi la chaîne WhatsApp pour recevoir les mises à jour, et la communauté pour échanger entre créateurs.</p>
             <div class="hero-cta-row" style="margin-bottom:0;">
-              <a href="#telecharger" class="btn btn-primary btn-lg js-dl-btn">
-                Télécharger APK (v1.0.1)
-              </a>
+              <a href="#telecharger" class="btn btn-primary js-dl-btn">Télécharger APK (v1.1)</a>
             </div>
-          </div>
           <div class="docs-col">
             <a href="#communaute" class="doc-link js-wa-channel">
               <div><b>Chaîne WhatsApp officielle</b><small>Mises à jour, nouveautés &amp; démos</small></div>
@@ -1091,6 +1080,7 @@
           <button class="faq-q" type="button">Comment payer et activer Pro ou un Guide Fournisseur IA ?<span class="plus">+</span></button>
           <div class="faq-a">Paiement simple par Wave, sans carte bancaire : choisissez votre formule (Essai 1 mois à 1 000 FCFA, Mensuel à 3 000 FCFA, Pack 3 mois à 7 500 FCFA ou 1 Guide Fournisseur IA + 1 mois d'essai Pro à 2 000 FCFA, puis 1 000 FCFA par guide supplémentaire), puis contactez Supremus Prod sur WhatsApp avec votre référence Wave et l'identifiant affiché dans l'application pour recevoir votre activation.</div>
         </div>
+        <div class="faq-item">
           <button class="faq-q" type="button">Les mises à jour écrasent-elles mes données ?<span class="plus">+</span></button>
           <div class="faq-a">Non. L'APK officiel Release est signé (validé par Google Play Protect) : les nouvelles versions s'installent par-dessus sans désinstaller ni perdre vos projets. En Pro, vous disposez en plus d'une sauvegarde et restauration chiffrée complète.</div>
         </div>
@@ -1109,9 +1099,7 @@
       <div class="foot-brand">SUPREMUS <span>PROD</span></div>
       <div>Innover · Créer · Développer — © <span id="year">2026</span> SP Studio</div>
     </div>
-    <div class="foot-links">
-      <a href="#nouveautes">v1.0.1</a>
-      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#nouveautes">v1.1</a>
       <a href="#tarifs">Offres</a>
       <a href="#installer">Installer</a>
       <a href="#videos">Guides vidéo</a>
@@ -1125,22 +1113,28 @@
    * CONFIGURATION CENTRALISÉE — REMPLACE SIMPLEMENT LES LIENS CI-DESSOUS
    * ===================================================================== */
   const CONFIG = {
-    version: "1.0.1",
-    apkUrl: "https://drive.usercontent.google.com/download?id=1lUfvBfDk8DieQtLLvGc06pDSvVX4dkVs&export=download&confirm=t",
+    version: "1.1",
+    apkUrl: "https://drive.google.com/file/d/1v8sZNuFVRJF9aESh7RDWFfiPZJ36jTVd/view?usp=drivesdk",
     whatsappGroupUrl: "https://chat.whatsapp.com/HDPG2bRX9sxJsjErHaf7Jh?s=cl&p=a&iam=2",
     whatsappContactUrl: "https://wa.me/2250103731509",
     facebookPageUrl: "https://www.facebook.com/profile.php?id=61598056012890",
-    apkUrl: "https://drive.usercontent.google.com/download?id=1lUfvBfDk8DieQtLLvGc06pDSvVX4dkVs&export=download&confirm=t",
     androidMin: "7.0+",
     whatsappChannelUrl: "https://whatsapp.com/channel/0029VbEWZJ329754VDbhqc0T",
     youtubeChannelUrl: "https://www.youtube.com/@JohnSupremus_1",
+    presentationPdfUrl: "./SP_Studio_Presentation_Commerciale.pdf",
+    guidePdfUrl: "./SP_Studio_Guide_Utilisation.pdf",
   };
+  function isProvisional(url) {
+    return !url || url.startsWith("#") || url.includes("REMPLACER");
+  }
+  const appVersionEl = document.getElementById("appVersion");
+  if (appVersionEl && CONFIG.version) appVersionEl.textContent = CONFIG.version;
   const appAndroidEl = document.getElementById("appAndroid");
   if (appAndroidEl && CONFIG.androidMin) appAndroidEl.textContent = CONFIG.androidMin;
-  if (!isProvisional(CONFIG.apkUrl) && !isProvisional(CONFIG.whatsappChannelUrl) && !isProvisional(CONFIG.whatsappGroupUrl)) {
-    document.getElementById("provisionalNote").classList.add("hidden");
+  const provNoteEl = document.getElementById("provisionalNote");
+  if (provNoteEl && !isProvisional(CONFIG.apkUrl) && !isProvisional(CONFIG.whatsappChannelUrl) && !isProvisional(CONFIG.whatsappGroupUrl)) {
+    provNoteEl.classList.add("hidden");
   }
-
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toast");
